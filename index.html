@@ -308,7 +308,7 @@ labList('exp',L('التجارب','Experiments'),L('جرّب حاجة واحدة 
 labList('grow',L('عقل النمو','Growth brain'),L('اللي اتعلمناه عن النمو.','What we learned about growth.'))}
 
 /* V6 FEATURES */
-const FREEZE=true;
+const FREEZE=false;
 const freezeBanner=()=>FREEZE?'<div class="card" style="border:1px solid var(--ac);margin:0 0 14px"><div class="tt" style="font-size:15px">⏸ '+L('النشر متجمد على كل المنصات','Publishing is frozen on all platforms')+'</div><div class="note" style="margin:0">'+L('قرار ثابت من محمد. مفيش فيديو بينزل لحد ما يرفع التجميد بنفسه.','Standing call from Mohamed. Nothing goes out until he lifts it himself.')+'</div></div>':'';
 function yline(){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);const vs=((LIVE&&LIVE.channels)||[]).flatMap(c=>(c.recent||[]).filter(v=>(v.published||'').slice(0,10)===y));if(!vs.length)return '<div class="note" style="margin:-12px 0 14px">'+L('مفيش نشر إمبارح.','Nothing published yesterday.')+'</div>';const t=vs.reduce((a,v)=>a+(v.views||0),0);return '<div class="note" style="margin:-12px 0 14px;color:var(--tx)">'+L('إمبارح: ','Yesterday: ')+fmt(t)+' '+L('مشاهدة على ',' views on ')+vs.length+' '+L(' فيديو',' video(s)')+'</div>'}
 const BANC=[/أمريكي|امريكي|أمريكان|امريكان|الأمريكان|صيني|الصينيين|روسي|الروس|ياباني|ألماني|هندي|فرنسي|بريطاني|إنجليز|انجليز|american|chinese|russian|japanese|german|french|british|indian/i,L('كلمة جنسية','nationality word')];
