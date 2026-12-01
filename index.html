@@ -535,13 +535,13 @@ const bx=$('#cvbox');if(bx)signed(bx.dataset.vp).then(u=>{const v=document.creat
 
 const MEM=[
 {id:'qa',a:'فحص الجودة',e:'QA',lv:['Junior','Junior']},
-{id:'asmA',a:'المونتير A',e:'Assembler A',lv:['مرشح Junior','Junior candidate'],tr:1},
+{id:'asmA',a:'المونتير A',e:'Assembler A',lv:['Junior','Junior']},
 {id:'asmB',a:'المونتير B',e:'Assembler B',lv:['Junior','Junior']},
-{id:'wsci',a:'كاتب العلوم بالعربي',e:'Arabic science writer'},
-{id:'wai',a:'كاتب قصص الذكاء الاصطناعي',e:'AI-stories writer'},
-{id:'yt',a:'مشغّل يوتيوب',e:'YouTube operator'},
-{id:'tt',a:'مشغّل تيك توك',e:'TikTok operator'},
-{id:'ig',a:'مشغّل إنستجرام',e:'Instagram operator'},
+{id:'wsci',a:'كاتب العلوم بالعربي',e:'Arabic science writer',lv:['Trainee','Trainee'],tr:1},
+{id:'wai',a:'كاتب قصص الذكاء الاصطناعي',e:'AI-stories writer',lv:['Trainee','Trainee'],tr:1},
+{id:'yt',a:'مشغّل يوتيوب',e:'YouTube operator',lv:['Junior','Junior']},
+{id:'tt',a:'مشغّل تيك توك',e:'TikTok operator',lv:['Trainee','Trainee'],tr:1},
+{id:'ig',a:'مشغّل إنستجرام',e:'Instagram operator',lv:['Trainee+','Trainee+'],tr:1},
 {id:'coach',a:'مدرب الفريق',e:'Training lead',nl:1},
 {id:'eng',a:'مهندس المنصة',e:'Platform engineer',nl:1}];
 function nextReq(m){if(m.nl)return L('بدون مستوى. دوره تدريب ومراجعة.','No level. Role is coaching and review.');if(!m.lv)return L('المستوى لسه ما اتحددش. أول خطوة: مستوى Junior.','Level not assigned yet. First step: Junior.');if(m.tr)return L('10 نقاط على الأقل + اختبار مكتوب + نجاحين تدريب.','At least 10 points + written check + 2 practice passes.');return L('إلى Mid: 40 نقطة، فيديوهين حقيقيين على الأقل، نجاح من أول مرة 80% في آخر 5، وبدون تكرار فشل.','To Mid: 40 points, at least 2 real videos, 80% first-time pass over the last 5, no repeat fail.')}
