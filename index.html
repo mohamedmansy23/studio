@@ -42,7 +42,7 @@ h2.s a{color:var(--ac);font-size:15px;cursor:pointer}
 .row:active{background:var(--s2)}
 .row .m{flex:1;min-width:0}.row .m b{display:block;font-weight:500;font-size:17px}.row .m small{display:block;color:var(--mu);font-size:14px;margin-top:1px}
 .row .e{color:var(--mu);font-size:15px;white-space:nowrap}
-.row .chev{width:18px;height:18px;color:var(--mu);transform:scaleX(-1)}
+.chev{width:18px;height:18px;color:var(--mu);transform:scaleX(-1);flex:none}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--ln);flex:none}.dot.a{background:var(--ac)}.dot.o{background:var(--ok)}
 .hero{background:var(--s);border-radius:22px;padding:22px;margin-bottom:12px;cursor:pointer;border:1px solid var(--ln)}
 .hero b{display:block;font-size:20px;font-weight:600;line-height:1.4}
@@ -103,7 +103,7 @@ iframe{width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-r
 .hdr .av{width:64px;height:64px;font-size:28px;border-radius:20px}.hdr h1{font-size:26px;font-weight:700;line-height:1.25}.hdr small{color:var(--mu);display:block;font-size:15px}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
 .kp div{background:var(--s);border-radius:18px;padding:16px 10px;text-align:center}.kp b{display:block;font-size:24px;font-weight:700}.kp span{color:var(--mu);font-size:13.5px}
-.big{background:var(--s);border-radius:22px;padding:24px;margin-bottom:12px}.big b{font-size:44px;font-weight:700;display:block;line-height:1.1}.big span{color:var(--mu);font-size:15px}
+.big{background:var(--s);border-radius:22px;padding:24px;margin-bottom:12px}.big>b{font-size:44px;font-weight:700;display:block;line-height:1.1}.big>span{color:var(--mu);font-size:15px}
 .focus{background:var(--s);border:1px solid var(--ln);border-radius:26px;padding:26px 22px;margin-bottom:10px}
 .focus .k{color:var(--ac);font-size:14px;font-weight:600;margin-bottom:10px}.focus h2{font-size:26px;font-weight:700;line-height:1.35;margin-bottom:8px}
 .focus p{color:var(--mu);margin-bottom:22px;font-size:16.5px}
@@ -116,7 +116,7 @@ iframe{width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-r
 .vrow{padding:16px 4px;border-top:1px solid var(--ln)}.vrow:first-child{border-top:0}.vrow b{font-weight:500;font-size:16.5px;display:block}.vrow small{color:var(--mu);font-size:13.5px}
 .vrow .bar{margin-top:8px}
 .chart{background:var(--s);border-radius:22px;padding:18px 14px 12px;margin-bottom:12px}.chart svg{width:100%;height:auto;stroke:none;display:block}
-.chart .cap{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;padding:6px 6px 0}
+.chart .cap{direction:ltr;display:flex;justify-content:space-between;color:var(--mu);font-size:13px;padding:6px 6px 0}
 .hb{margin:12px 0}.hb .l{display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:6px}.hb .l span{color:var(--mu)}
 .hb .bar{height:10px;margin:0}
 .ring{display:flex;align-items:center;gap:18px}.ring svg{width:88px;height:88px;flex:none;stroke:none}.ring b{font-size:26px;display:block}.ring span{color:var(--mu);font-size:15px}
@@ -164,7 +164,7 @@ const by=s=>s==='publish'?B.cards.filter(c=>c.stage==='publish'):B.cards.filter(
 const pubCount=()=>pubList().length+by('publish').length;
 const cnt=s=>s==='publish'?pubCount():by(s).length;
 const arrow='<svg class="chev" viewBox="0 0 24 24">'+ICO.back+'</svg>';
-const backBtn=l=>'<button class="back" id="bk">'+svg('back').replace('<svg','<svg style="transform:scaleX(-1)"')+l+'</button>';
+const backBtn=l=>'<button class="back" id="bk">'+svg('back')+l+'</button>';
 function cardRow(c,sub){return '<button class="row" data-card="'+c.id+'"><span class="dot '+(c.stage==='approval'?'a':c.stage==='publish'?'o':'')+'"></span><span class="m"><b>'+c.title+'</b><small>'+(sub||stage(c.stage).ar)+'</small></span>'+arrow+'</button>'}
 function render(){const m=$('#main');let h='';
 if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
