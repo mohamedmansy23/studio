@@ -220,12 +220,12 @@ function home(){const need=by('approval'),prod=B.cards.filter(c=>live(c)&&!['app
 if(fi>=need.length)fi=0;const c=need[fi];let f;
 if(c)f='<div class="focus"><div class="k">'+L('محتاج قرارك','Needs your decision')+'</div><h2>'+ti(c)+'</h2><p>'+no(c)+'</p><div class="two"><button class="btn" data-ok="'+c.id+'">'+L('موافق','Approve')+'</button><button class="btn g" data-ed="'+c.id+'">'+L('عايز تعديل','Request changes')+'</button></div>'+(need.length>1?'<div class="step"><span>'+L((fi+1)+' من '+need.length,(fi+1)+' of '+need.length)+'</span><a data-nx="1">'+L('الفيديو اللي بعده ‹','Next video ›')+'</a></div>':'')+'</div>';
 else f='<div class="calm"><div class="c">✓</div><b style="font-size:22px">'+L('مفيش حاجة مستنياك','Nothing is waiting for you')+'</b><div class="note">'+L('كل حاجة ماشية. هتلاقي هنا أي فيديو يجهز لموافقتك.','All good. Any video ready for approval will show up here.')+'</div></div>';
-const ev=B.activity[0];
+const ev=(B.activity||[])[0];
 return '<h1 class="t">'+L('أهلاً يا محمد','Hi Mohamed')+'</h1><div class="lead" style="margin-bottom:22px">'+new Date().toLocaleDateString(lang==='en'?'en-US':'ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</div>'+yline()+freezeBanner()+f+
 '<div style="margin-top:30px"><button class="q" data-go="pipe"><span class="n">'+prod.length+'</span><span class="m"><b>'+L('في الإنتاج دلوقتي','In production now')+'</b><small>'+L('شوف التفاصيل','See details')+'</small></span>'+arrow+'</button>'+
 '<button class="q" data-go="lab"><span class="n">✦</span><span class="m"><b>'+L('المعمل','Lab')+'</b><small>'+L('ملخص، أفكار، تجارب','Brief, ideas, experiments')+'</small></span>'+arrow+'</button>'+
 '<button class="q" data-go="num"><span class="n">'+(LIVE?fmt(LIVE.channels.reduce((a,c)=>a+(c.subs||0),0)):'…')+'</span><span class="m"><b>'+L('متابع على كل القنوات','Followers across all channels')+'</b><small>'+L('افتح الأرقام','Open numbers')+'</small></span>'+arrow+'</button>'+
-'<div class="q" style="cursor:default"><span class="m"><small>'+L('آخر خبر · ','Latest · ')+L(ev.t,ev.te||ev.t)+'</small><b style="font-size:16.5px;line-height:1.5">'+L(ev.x,ev.xe||ev.x)+'</b></span></div></div>'}
+(ev?'<div class="q" style="cursor:default"><span class="m"><small>'+L('آخر خبر · ','Latest · ')+L(ev.t,ev.te||ev.t)+'</small><b style="font-size:16.5px;line-height:1.5">'+L(ev.x,ev.xe||ev.x)+'</b></span></div>':'')+'</div>'}
 /* PRODUCTION */
 const psel_bar=()=>'<div class="sel">'+['all','yt','tt','ig'].map(k=>'<button data-psel="'+k+'" class="'+(k===psel?'on':'')+'">'+PKN(k)+'</button>').join('')+'</div>';
 const pf=c=>psel==='all'||tgt(c).some(x=>PK(x)===psel);
@@ -495,7 +495,7 @@ const DEFROLE={a:'assembler',b:'assembler',c:'writer',d:'writer',e:'assembler',f
 let REV={};
 const roleOf=k=>((LAB&&LAB.roles)||DEFROLE)[k]||DEFROLE[k];const rn=r=>ROLES[r]?L(ROLES[r][0],ROLES[r][1]):r;
 function failWhy(c){const r=autoRes(c);return gateFail(c).map(x=>(r[x[0]].n||L(x[1],x[2]))+' ('+L('المسؤول: ','owner: ')+[roleOf(x[0])].concat(LAB&&LAB.roles?[]:(ALT[x[0]]||[])).map(rn).join('/')+')').join('، ')}
-function alertLines(){const o=[];stuck().forEach(c=>o.push({t:L('واقف: ','Stuck: ')+ti(c),a:'card:'+c.id}));blocked().forEach(c=>o.push({t:L('فحص فاشل: ','Failed check: ')+ti(c)+' · '+failWhy(c),a:'chk:'+c.id}));const st=stalls();if(st.length)o.push({t:L(st.length+' فيديو أقل من ٥٠ مشاهدة بعد ٣ أيام',st.length+' video(s) under 50 views after 3 days'),a:'lab:queue'});return o}
+function alertLines(){const o=[];stuck().forEach(c=>o.push({t:L('واقف: ','Stuck: ')+ti(c),a:'card:'+c.id}));blocked().forEach(c=>o.push({t:L('جاري الفحص: ','Check in progress: ')+ti(c)+' · '+failWhy(c),a:'chk:'+c.id}));const st=stalls();if(st.length)o.push({t:L(st.length+' فيديو أقل من ٥٠ مشاهدة بعد ٣ أيام',st.length+' video(s) under 50 views after 3 days'),a:'lab:queue'});return o}
 const _home=home;home=function(){let h=_home();const al=alertLines();const box='<div class="card" style="margin:0 0 14px"><div class="note" style="margin:0 0 6px">'+L('حاجة عاطلة؟','Anything broken?')+'</div>'+(al.length?al.map(x=>'<button class="row" data-mv="'+x.a+'" style="min-height:0;padding:6px 0"><span class="m"><b style="font-size:15px;color:#e8a13a;font-weight:600">⚠ '+E7(x.t)+'</b></span>'+arrow+'</button>').join(''):'<div class="note" style="margin:0;color:var(--ok)">✓ '+L('كله سليم','All fine')+'</div>')+'</div>';
 h=h.replace(/(<div class="focus">|<div class="calm">)/,moveCard()+'$1');h=h.replace('<div style="margin-top:30px"><button class="q" data-go="pipe">',box+'<div style="margin-top:30px"><button class="q" data-go="pipe">');return h};
 /* video page */
@@ -576,7 +576,7 @@ function reviewCard(c){const r=(c.review&&c.review.length)?c.review:LEDG.filter(
 
 let LEDG=[];
 const KL={learning:['تعلّم','Learning'],drill:['تمرين','Drill'],answer:['إجابة','Answer'],qa:['فحص','QA'],points:['نقاط','Points'],level:['مستوى','Level'],script:['سكريبت','Script'],source:['مصدر','Source'],video:['فيديو','Video'],review:['مراجعة','Review'],decision:['قرار','Decision'],note:['ملاحظة','Note'],report:['تقرير','Report']};
-async function loadLedger(){try{LEDG=await sb('GET','ledger?select=id,at,kind,member,ref,title,body,data,by&order=at.desc&limit=2000')||[];LEDG=LEDG.filter(x=>!x.ref||['MC1','AQ1','VY1','TG1'].includes(x.ref))}catch(e){}}
+async function loadLedger(){try{LEDG=await sb('GET','ledger?select=id,at,kind,member,ref,title,body,data,by&order=at.desc&limit=2000')||[];LEDG=LEDG.filter(x=>!x.ref)}catch(e){}}
 const _ll=loadLab;loadLab=async function(){await loadLedger();return _ll()};
 function evRow(x){const d=new Date(x.at);const ds=d.toISOString().slice(0,16).replace('T',' ');const k=KL[x.kind]||[x.kind,x.kind];return '<div style="padding:10px 0;border-top:1px solid var(--ln)"><div class="note" style="margin:0 0 4px;font-size:13px">'+ds+' · '+L(k[0],k[1])+(x.by?' · '+E7(x.by):'')+'</div><div style="font-weight:600;font-size:15px">'+E7(x.title||'')+'</div>'+(x.body?'<div class="note" style="margin:4px 0 0;color:var(--tx);white-space:pre-wrap">'+E7(x.body)+'</div>':'')+'</div>'}
 function histCard(c){const ev=LEDG.filter(x=>x.ref===c.id);return '<h2 class="s">'+L('السجل والنسخ','History and versions')+'</h2><div class="card">'+(ev.length?ev.map(evRow).join(''):'<div class="none" style="padding:6px 0">'+L('لسه مفيش سجل.','No history yet.')+'</div>')+'</div>'}
