@@ -532,5 +532,21 @@ q('[data-cvnow]',e=>e.onclick=()=>{const v=document.querySelector('video.vid');c
 q('video.b3',v=>{v.addEventListener('timeupdate',()=>{if(v.currentTime>=3)v.currentTime=0});v.addEventListener('canplay',()=>{v.play().catch(()=>{})},{once:true})});
 const bx=$('#cvbox');if(bx)signed(bx.dataset.vp).then(u=>{const v=document.createElement('video');v.muted=true;v.preload='auto';v.src=u;const cs=bx.querySelectorAll('canvas');let i=0;const ts=[];v.onloadedmetadata=()=>{ts[0]=0.5;ts[1]=Math.max(1,v.duration*0.4);v.currentTime=ts[0]};v.onseeked=()=>{const c=cs[i];c.getContext('2d').drawImage(v,0,0,90,160);c.dataset.t=Math.round(ts[i]*10)/10;c.onclick=()=>{LAB.cover=LAB.cover||{};LAB.cover[bx.dataset.id]={t:+c.dataset.t};saveLab();const cd=B.cards.find(x=>x.id===bx.dataset.id);addPend(L('غلاف ','Cover for ')+ti(cd)+L(' عند الثانية ',' at second ')+c.dataset.t,false);toast(L('اتسجل الغلاف','Cover saved'));render()};i++;if(i<2)v.currentTime=ts[i]}}).catch(()=>{})}
 
+
+const MEM=[
+{id:'qa',a:'فحص الجودة',e:'QA',lv:['Junior','Junior']},
+{id:'asmA',a:'المونتير A',e:'Assembler A',lv:['مرشح Junior','Junior candidate'],tr:1},
+{id:'asmB',a:'المونتير B',e:'Assembler B',lv:['Junior','Junior']},
+{id:'wsci',a:'كاتب العلوم بالعربي',e:'Arabic science writer'},
+{id:'wai',a:'كاتب قصص الذكاء الاصطناعي',e:'AI-stories writer'},
+{id:'yt',a:'مشغّل يوتيوب',e:'YouTube operator'},
+{id:'tt',a:'مشغّل تيك توك',e:'TikTok operator'},
+{id:'ig',a:'مشغّل إنستجرام',e:'Instagram operator'},
+{id:'coach',a:'مدرب الفريق',e:'Training lead',nl:1},
+{id:'eng',a:'مهندس المنصة',e:'Platform engineer',nl:1}];
+function nextReq(m){if(m.nl)return L('بدون مستوى. دوره تدريب ومراجعة.','No level. Role is coaching and review.');if(!m.lv)return L('المستوى لسه ما اتحددش. أول خطوة: مستوى Junior.','Level not assigned yet. First step: Junior.');if(m.tr)return L('10 نقاط على الأقل + اختبار مكتوب + نجاحين تدريب.','At least 10 points + written check + 2 practice passes.');return L('إلى Mid: 40 نقطة، فيديوهين حقيقيين على الأقل، نجاح من أول مرة 80% في آخر 5، وبدون تكرار فشل.','To Mid: 40 points, at least 2 real videos, 80% first-time pass over the last 5, no repeat fail.')}
+function memCard(m){const d=((LAB.team||{})[m.id])||{};const now=d.now,p=d.pts||0;return '<div class="card" style="margin:0 0 12px"><div class="tt" style="font-size:17px">'+L(m.a,m.e)+'</div><div class="note" style="margin:4px 0 8px">'+(m.nl?L('بدون مستوى','No level'):m.lv?L(m.lv[0],m.lv[1]):L('المستوى لسه ما اتحددش','Level not assigned yet'))+' · <b style="color:var(--tx)">'+p+'</b> '+L('نقطة','points')+'</div><div class="note" style="margin:0 0 6px"><b style="color:var(--tx)">'+L('بيعمل إيه دلوقتي','Doing now')+'</b><br>'+(now?E7(now):L('لسه مفيش.','Nothing yet.'))+'</div><div class="note" style="margin:0"><b style="color:var(--tx)">'+L('الترقية الجاية','Next promotion')+'</b><br>'+nextReq(m)+'</div></div>'}
+const _tp=teamPage;teamPage=function(){return '<div class="note" style="margin:0 0 12px">'+L('كل النقاط بتبدأ من صفر النهارده. مفيش حاجة متخمّنة.','All points start at 0 today. Nothing is estimated.')+'</div>'+MEM.map(memCard).join('')+'<div class="tt" style="font-size:18px;margin:18px 0 10px">'+L('الفحوصات حسب الدور','Checks by role')+'</div>'+_tp()};
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__swr){window.__swr=1;location.reload()}})}
 </script></body></html>
