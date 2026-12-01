@@ -555,7 +555,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 
 
 function apPost(c,st){const m=String(pick[c.id]||'').match(/\d+/);sb('POST','approvals',{card_id:c.id,variant:m?parseInt(m[0],10):null,status:st},{Prefer:'return=minimal'}).catch(()=>{})}
-function reviewCard(c){const r=(c.review||[]).concat(LEDG.filter(x=>x.kind==='review'&&x.ref===c.id).map(x=>x.body||x.title));return '<h2 class="s">'+L('ملاحظات المراجعة','Review notes')+'</h2><div class="card">'+(r.length?r.map(x=>'<div class="note" style="margin:0 0 8px;color:var(--tx)">'+String(x).replace(/</g,'&lt;')+'</div>').join(''):'<div class="none" style="padding:6px 0">'+L('لسه مفيش ملاحظات مراجعة.','No review notes yet.')+'</div>')+'</div>'}
+function reviewCard(c){const r=(c.review&&c.review.length)?c.review:LEDG.filter(x=>x.kind==='review'&&x.ref===c.id).map(x=>x.body||x.title);return '<h2 class="s">'+L('ملاحظات المراجعة','Review notes')+'</h2><div class="card">'+(r.length?r.map(x=>'<div class="note" style="margin:0 0 8px;color:var(--tx)">'+String(x).replace(/</g,'&lt;')+'</div>').join(''):'<div class="none" style="padding:6px 0">'+L('لسه مفيش ملاحظات مراجعة.','No review notes yet.')+'</div>')+'</div>'}
 
 
 let LEDG=[];
