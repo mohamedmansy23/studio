@@ -191,7 +191,7 @@ document.querySelectorAll('#nav button[data-t]').forEach(b=>b.onclick=()=>go(b.d
 shell();
 if(SES)start();
 async function start(){$('#gate').style.display='none';$('#app').style.display='block';
-[B,C]=await Promise.all([fetch('board.json').then(r=>r.json()),fetch('chat.json').then(r=>r.json())]);
+const _rows=await sb('GET','cards?id=in.(__board,__chat)&select=id,data');B=_rows.find(r=>r.id==='__board').data;C=_rows.find(r=>r.id==='__chat').data;
 try{await syncDown(true)}catch(e){if(String(e.message).includes('session')||String(e.message).includes('db 401')){localStorage.removeItem('ses');SES=null;$('#app').style.display='none';$('#gate').style.display='flex';return}}
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
 go('home');setInterval(()=>{if(!document.hidden)syncDown().then(()=>{if(!document.querySelector('.sheet.on'))render()}).catch(()=>{})},25000);
