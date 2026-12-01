@@ -418,7 +418,8 @@ document.querySelectorAll('[data-stages]').forEach(e=>e.onclick=()=>go('pipe',{t
 document.querySelectorAll('[data-board]').forEach(e=>e.onclick=()=>go('pipe',{t:'board'}));
 document.querySelectorAll('[data-ch]').forEach(e=>e.onclick=()=>go('ch',{id:e.dataset.ch}));
 document.querySelectorAll('[data-nx]').forEach(e=>e.onclick=()=>{fi++;render()});
-document.querySelectorAll('[data-ok]').forEach(e=>e.onclick=()=>{const c=B.cards.find(x=>x.id===e.dataset.ok);apPost(c,'approved');setStage(c,'publish');addPend(L('وافقت على ','Approved ')+ti(c),true);toast(L('اتسجلت موافقتك. روح الشات لو عايز تبعتها لClaude','Approval saved. Open Chat to send it to Claude'));render()});
+function cfm(e,fn){if(e.dataset.arm){fn();return}e.dataset.arm=1;const o=e.textContent;e.style.outline='2px solid #e8a13a';e.textContent=L('متأكد؟ اضغط تاني للموافقة','Sure? Tap again to approve');setTimeout(()=>{if(e.isConnected){delete e.dataset.arm;e.textContent=o;e.style.outline=''}},5000)}
+document.querySelectorAll('[data-ok]').forEach(e=>e.onclick=()=>cfm(e,()=>{const c=B.cards.find(x=>x.id===e.dataset.ok);apPost(c,'approved');setStage(c,'publish');addPend(L('وافقت على ','Approved ')+ti(c),true);toast(L('اتسجلت موافقتك. روح الشات لو عايز تبعتها لClaude','Approval saved. Open Chat to send it to Claude'));render()}));
 document.querySelectorAll('[data-ed]').forEach(e=>e.onclick=()=>{const c=B.cards.find(x=>x.id===e.dataset.ed);openEdit(c)});
 document.querySelectorAll('[data-la]').forEach(e=>e.onclick=()=>{const k=e.dataset.la,i=document.querySelector('[data-li="'+k+'"]'),v=i.value.trim();if(!v)return;LAB[k].push(v);saveLab();render()});
 document.querySelectorAll('[data-ld]').forEach(e=>e.onclick=()=>{const[k,i]=e.dataset.ld.split('|');LAB[k].splice(+i,1);saveLab();render()});
@@ -445,7 +446,7 @@ $('#panel').innerHTML='<h3>'+ti(c)+'</h3><div class="st">'+ck(c.ch)+' · '+sn(st
 (c.stage==='idea'?'<div class="lab" style="margin-top:24px">'+L('قيّم الفكرة قبل الإنتاج','Score the idea before production')+'</div><div class="chips">'+[['u','غير شائعة','Uncommon'],['v','بصرية','Visual'],['f','قابلة للتحقق','Checkable']].map(x=>{const on=LAB&&LAB.scores&&LAB.scores[id]&&LAB.scores[id][x[0]];return '<button class="chip '+(on?'on':'')+'" data-isc="'+id+'|'+x[0]+'">'+L(x[1],x[2])+'</button>'}).join('')+'</div>':'')+'<div class="lab" style="margin-top:24px">'+L('نقل لمرحلة تانية','Move to another stage')+'</div><div class="chips">'+B.stages.map(s=>'<button class="chip '+(s.id===c.stage?'on':'')+'" data-s="'+s.id+'">'+sn(s)+'</button>').join('')+'</div><button class="btn g" id="cl">'+L('إغلاق','Close')+'</button>';
 $('#sheet').classList.add('open');$('#cl').onclick=shut;
 document.querySelectorAll('#panel [data-s]').forEach(b=>b.onclick=()=>{setStage(c,b.dataset.s);shut();render()});
-if(ap){$('#ok').onclick=()=>{apPost(c,'approved');setStage(c,'publish');addPend(L('وافقت على ','Approved ')+ti(c),true);shut();toast(L('اتسجلت موافقتك','Approval saved'));render()};$('#ed').onclick=()=>openEdit(c)}}
+if(ap){$('#ok').onclick=()=>cfm($('#ok'),()=>{apPost(c,'approved');setStage(c,'publish');addPend(L('وافقت على ','Approved ')+ti(c),true);shut();toast(L('اتسجلت موافقتك','Approval saved'));render()});$('#ed').onclick=()=>openEdit(c)}}
 function shut(){$('#sheet').classList.remove('open')}$('#sheet').onclick=e=>{if(e.target.id==='sheet')shut()};
 /* V7 */
 const E7=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
