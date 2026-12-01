@@ -393,8 +393,8 @@ const setStage=(c,s)=>{c.stage=s;mv[c.id]=s;localStorage.setItem('moves',JSON.st
 async function signed(p){const t=await token();const r=await fetch(SB+'/storage/v1/object/sign/videos/'+p,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})});const j=await r.json();return SB+'/storage/v1'+j.signedURL}
 function bind(){
 document.querySelectorAll('video[data-vp]').forEach(v=>signed(v.dataset.vp).then(u=>{v.src=u}).catch(()=>{}));
-document.querySelectorAll('[data-lang]').forEach(e=>e.onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('lang',lang);shell();render()});
-document.querySelectorAll('[data-th]').forEach(e=>e.onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('th',theme);shell();render()});
+document.querySelectorAll('button[data-lang]').forEach(e=>e.onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('lang',lang);shell();render()});
+document.querySelectorAll('button[data-th]').forEach(e=>e.onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('th',theme);shell();render()});
 document.querySelectorAll('[data-sel]').forEach(e=>e.onclick=()=>{nsel=e.dataset.sel;render()});
 document.querySelectorAll('[data-numch]').forEach(e=>e.onclick=()=>{nsel=e.dataset.numch;go('num')});
 document.querySelectorAll('[data-card]').forEach(e=>e.onclick=()=>{if(tab==='pipe'&&!(view&&view.t==='board')&&!(view&&view.t==='stage'))go('pipe',{t:'video',id:e.dataset.card});else openCard(e.dataset.card)});
