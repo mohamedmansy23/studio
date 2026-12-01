@@ -458,7 +458,7 @@ function checksCard(c){const r=autoRes(c);const ks=ITEMS.map(x=>x[0]);const nm=k
 const f=ks.filter(k=>r[k].s==='f'),u=ks.filter(k=>r[k].s==='u'),p=ks.filter(k=>r[k].s==='p');let h='<h2 class="s" id="chkc">'+L('فحوصات قبل النشر','Pre-publish checks')+'</h2><div class="card">';
 h+=f.map(k=>'<div class="note" style="color:#e8574a;margin:0 0 8px">✕ '+nm(k)+(r[k].n?' ('+E7(r[k].n)+')':'')+' · '+L('المسؤول: ','Owner: ')+rn(roleOf(k))+'</div>').join('');
 h+=u.length?'<div class="note" style="margin:0 0 8px">'+L('لسه ما اتفحصش، محتاج تأكيدك:','Not checked yet, needs your confirmation:')+'</div>'+u.map(k=>'<button class="row" data-hc="'+c.id+k+'"><span class="dot"></span><span class="m"><b>'+nm(k)+'</b></span></button>').join(''):'';
-h+='<div class="note" style="margin:8px 0 0;color:var(--ok)">'+(p.length===9?'✓ '+L('كل ٩ فحوصات عدّت','All 9 checks passed'):p.length?'✓ '+L(p.length+' من ٩ فحوصات عدّت',p.length+' of 9 checks passed'):L('لسه مفيش فحص اتعمل','No checks have run yet'))+'</div></div>';return h}
+h+='<div class="note" style="margin:8px 0 0;color:var(--ok)">'+(p.length===ITEMS.length?'✓ '+L('كل '+ITEMS.length+' فحوصات عدّت','All '+ITEMS.length+' checks passed'):p.length?'✓ '+L(p.length+' من '+ITEMS.length+' فحوصات عدّت',p.length+' of '+ITEMS.length+' checks passed'):L('لسه مفيش فحص اتعمل','No checks have run yet'))+'</div></div>';return h}
 /* decision card / alerts */
 function stalls(){return allPub().filter(v=>{const d=DAYS(v.published);return d!=null&&d>=3&&(v.views||0)<50})}
 function winners(){return allPub().filter(v=>{const a=chAvg(v.ch,v);return a&&v.views>=1.3*a&&(DAYS(v.published)||0)>=30})}
