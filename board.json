@@ -1,0 +1,21 @@
+{"updated":"2026-12-01","stages":[
+{"id":"ideas","ar":"أفكار"},{"id":"scripts","ar":"سكريبتات"},{"id":"voice","ar":"تعليق صوتي"},{"id":"clips","ar":"كليبات (Muse)"},{"id":"montage","ar":"مونتاج"},{"id":"qa","ar":"فحص جودة"},{"id":"approval","ar":"موافقتك"},{"id":"publish","ar":"نشر"}],
+"cards":[
+{"id":"B1","title":"كرات البرتقال (B1)","ch":"yt-en","stage":"approval","note":"النسخة v4 جاهزة: 51 ثانية، مع الصوت الجديد. مستنية موافقتك.","tag":"جاهز للنشر"},
+{"id":"A2","title":"التبريد (A2)","ch":"yt-ar","stage":"approval","note":"النسخة v3 خلصت. مستنية موافقتك.","tag":"جاهز للنشر"},
+{"id":"B2","title":"الإطارات (B2)","ch":"yt-en","stage":"clips","note":"إعادة بناء بعد ملاحظتك. كليبات v3 في طابور Muse.","tag":"تعديل"},
+{"id":"AR01","title":"الكولا (AR01)","ch":"yt-ar","stage":"clips","note":"كليبات v2 في الطابور بعد الإطارات.","tag":"تعديل"},
+{"id":"AR02","title":"الأحجار المتحركة (AR02)","ch":"yt-ar","stage":"clips","note":"سكريبت v2 جاهز. 3 كليبات بديلة في الطابور: stones_shot3v2 إلى 5v2.","tag":"تعديل"},
+{"id":"AR03","title":"ديرينكويو (AR03)","ch":"yt-ar","stage":"scripts","note":"تعديلاتك قيد التنفيذ.","tag":"تعديل"},
+{"id":"MT","title":"التركي الميكانيكي (Mechanical Turk)","ch":"yt-en","stage":"clips","note":"مستني shot7 من Muse، وبعدها التجميع.","tag":"قيد الإنتاج"},
+{"id":"AI-ROBOT","title":"دفعة AI: robotword 4-7","ch":"yt-en","stage":"clips","note":"في الطابور.","tag":"دفعة AI"},
+{"id":"AI-TAY","title":"دفعة AI: tay 1-7","ch":"yt-en","stage":"ideas","note":"الفكرة لسه مستنية موافقتك قبل التوليد.","tag":"دفعة AI"},
+{"id":"AI-KNOCK","title":"دفعة AI: knockwood 1-7","ch":"yt-ar","stage":"ideas","note":"الفكرة لسه مستنية موافقتك قبل التوليد.","tag":"دفعة AI"},
+{"id":"P1","title":"السحابة اللي وزنها ٥٠٠ طن","ch":"yt-ar","stage":"publish","note":"منشور 29 نوفمبر","views":4},
+{"id":"P2","title":"ليه السفينة الحديد بتطفو؟","ch":"yt-ar","stage":"publish","note":"منشور 29 نوفمبر","views":635},
+{"id":"P3","title":"ليه الصحراء نار بالنهار وثلج بالليل؟","ch":"yt-ar","stage":"publish","note":"منشور 25 نوفمبر","views":1234},
+{"id":"P4","title":"٨٢٨ متر في السما","ch":"yt-ar","stage":"publish","note":"منشور 23 نوفمبر","views":1420},
+{"id":"P5","title":"Why a brand-new bridge twisted itself apart","ch":"yt-en","stage":"publish","note":"منشور 29 نوفمبر","views":5},
+{"id":"P6","title":"The space station is falling right now","ch":"yt-en","stage":"publish","note":"منشور 29 نوفمبر","views":8},
+{"id":"P7","title":"Why can you see the Moon in broad daylight?","ch":"yt-en","stage":"publish","note":"منشور 24 نوفمبر","views":946}
+]}
