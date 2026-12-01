@@ -197,8 +197,8 @@ async function start(){$('#gate').style.display='none';$('#app').style.display='
 const _rows=await sb('GET','cards?id=in.(__board,__chat)&select=id,data');B=_rows.find(r=>r.id==='__board').data;C=_rows.find(r=>r.id==='__chat').data;
 try{await syncDown(true)}catch(e){if(String(e.message).includes('session')||String(e.message).includes('db 401')){localStorage.removeItem('ses');SES=null;$('#app').style.display='none';$('#gate').style.display='flex';return}}
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
-go('home');loadLab();setInterval(()=>{if(!document.hidden)syncDown().then(()=>{if(!document.querySelector('.sheet.on')&&![...document.querySelectorAll('video')].some(v=>(!v.paused||v.currentTime>0.3)))render()}).catch(()=>{})},25000);
-try{LIVE=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());LIVE.channels=LIVE.channels.map(c=>c.id==='ig'?{id:'ig',subs:0,views:0,videos:0,recent:[],target:c.target}:c);LIVE.channels.forEach(c=>{c.recent=[]});render()}catch(e){}}
+go('home');loadLab();setInterval(()=>{if(!document.hidden)refreshAll()},25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});window.addEventListener('online',()=>refreshAll());
+try{LIVE=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());render()}catch(e){}}
 function go(t,v){tab=t;view=v||null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const stage=id=>B.stages.find(s=>s.id===id)||{ar:'',en:''},sn=s=>L(s.ar,s.en);
@@ -229,7 +229,7 @@ return '<h1 class="t">'+L('أهلاً يا محمد','Hi Mohamed')+'</h1><div cl
 /* PRODUCTION */
 const psel_bar=()=>'<div class="sel">'+['all','yt','tt','ig'].map(k=>'<button data-psel="'+k+'" class="'+(k===psel?'on':'')+'">'+PKN(k)+'</button>').join('')+'</div>';
 const pf=c=>psel==='all'||tgt(c).some(x=>PK(x)===psel);
-const PUBS=()=>{if(!LIVE)return[];return LIVE.channels.flatMap(c=>(c.recent||[]).map(v=>({key:c.id+'|'+v.title,ch:c.id,title:v.title,date:(v.published||'').slice(0,10),views:v.views||0,likes:v.likes,comments:v.comments,id:v.id})))};
+const PUBS=()=>{if(!LIVE)return[];return LIVE.channels.flatMap(c=>(c.recent||[]).map(v=>({key:c.id+'|'+v.title,ch:c.id,title:v.title,date:(v.published||'').slice(0,10),views:v.views||0,likes:v.likes,comments:v.comments,id:v.id,url:v.url,status:v.status})))};
 const fpubs=()=>PUBS().filter(v=>psel==='all'||PK(v.ch)===psel).sort((a,b)=>b.date.localeCompare(a.date)||b.views-a.views);
 const ph=c=>L({ideas:'فكرة',scripts:'بنكتب السكريبت',voice:'بنسجل الصوت',clips:'بنجهز المشاهد',montage:'بنركّب الفيديو',qa:'بنراجع الجودة',approval:'مستني موافقتك'}[c.stage],{ideas:'Idea',scripts:'Writing the script',voice:'Recording the voice',clips:'Preparing the scenes',montage:'Editing the video',qa:'Quality check',approval:'Waiting for your approval'}[c.stage]);
 const STEPS=['ideas','scripts','voice','clips','montage','qa','approval'];
@@ -257,7 +257,7 @@ const days=Math.max(1,Math.round((new Date()-new Date(v.date))/864e5)+1),vpd=Mat
 const rel=avg?Math.round((v.views/avg-1)*100):0;
 const ser=HIST&&HIST.vs&&HIST.vs[key];let ch2='';
 if(ser){const pts=ser.map((x,i)=>x==null?null:x).filter(x=>x!=null);if(pts.length>1){pts.d0=HIST.days[0];pts.d1=HIST.days[HIST.days.length-1];ch2='<h2 class="s">'+L('المشاهدات مع الوقت','Views over time')+'</h2>'+chart(v.ch,pts)}}
-const url=v.id?'https://www.youtube.com/shorts/'+v.id:CH[v.ch].u;
+const url=v.url||(v.id?'https://www.youtube.com/watch?v='+v.id:CH[v.ch].u);
 return backBtn(L('الفيديوهات المنشورة','Published videos'))+'<h1 class="t" style="font-size:24px">'+v.title+'</h1><div class="lead" style="margin:8px 0 18px">'+cl(v.ch)+' · '+v.date+'</div>'+
 '<div class="grid2">'+stat(L('المشاهدات','Views'),fmt(v.views),1)+stat(L('إعجابات','Likes'),fmt(v.likes))+stat(L('تعليقات','Comments'),fmt(v.comments))+stat(L('مشاهدات في اليوم','Views per day'),fmt(vpd))+stat(L('مقارنة بمتوسط القناة','Vs channel average'),'\u200E'+(rel>=0?'+':'')+rel+'%')+'</div>'+ch2+
 '<div style="margin-top:20px"><a class="btn" style="display:block;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">'+L('افتح الفيديو','Open the video')+'</a></div>'+
@@ -364,7 +364,7 @@ return backBtn(L('القنوات','Channels'))+(m.ban?'<img src="'+ART[m.ban]+'"
 '<div style="margin-top:22px"><a class="btn" style="display:block;text-decoration:none" href="'+m.u+'" target="_blank" rel="noopener">'+L('افتح القناة على ','Open on ')+L(m.plat,m.plate)+'</a></div>'+
 '<div style="margin-top:10px"><button class="btn g" data-numch="'+id+'">'+L('شوف أرقام القناة بالتفصيل','See this channel\'s numbers')+'</button></div>'+
 (mine.length?'<h2 class="s">'+L('جاي في الطريق','On the way')+'</h2><div class="list">'+mine.map(x=>cardRow(x)).join('')+'</div>':'')+
-'<h2 class="s">'+L('فيديوهات القناة','Channel videos')+'</h2><div class="list" style="padding:4px 16px">'+(rec.map(v=>'<div class="vrow"><b>'+v.title+'</b><small>'+(v.published||'').slice(0,10)+' · '+fmt(v.views)+' '+L('مشاهدة','views')+'</small><div class="bar"><i style="width:'+Math.max(2,(v.views||0)/mx*100)+'%"></i></div></div>').join('')||'<div class="none">'+(id==='ig'?L('لسه مفيش منشورات.','No posts yet.'):L('لسه مفيش بيانات.','No data yet.'))+'</div>')+'</div>'+(LIVE&&id!=='ig'?'<div class="note">'+L('الأرقام من لوحة المتابعة، آخر تحديث ','Numbers from the tracking dashboard, updated ')+LIVE.updated+'</div>':'')}
+'<h2 class="s">'+L('فيديوهات القناة','Channel videos')+'</h2><div class="list" style="padding:4px 16px">'+(rec.map(v=>'<div class="vrow"><b>'+(v.url?'<a href="'+v.url+'" target="_blank" rel="noopener" style="color:inherit">'+v.title+'</a>':v.title)+'</b><small>'+(v.published||'').slice(0,10)+' · '+(v.status==='review'?L('تحت المراجعة','Under review'):(v.views==null?'—':fmt(v.views)+' '+L('مشاهدة','views')))+(v.kind?' · '+L(v.kind,v.kind_en||v.kind):'')+'</small><div class="bar"><i style="width:'+Math.max(2,(v.views||0)/mx*100)+'%"></i></div></div>').join('')||'<div class="none">'+(id==='ig'?L('لسه مفيش منشورات.','No posts yet.'):L('لسه مفيش بيانات.','No data yet.'))+'</div>')+'</div>'+(LIVE&&id!=='ig'?'<div class="note">'+L('الأرقام من لوحة المتابعة، آخر تحديث ','Numbers from the tracking dashboard, updated ')+LIVE.updated+'</div>':'')}
 /* NUMBERS */
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(f);f=''}else if(ch=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(ch!='\r')f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows}
 async function loadHist(){try{const t=await fetch(DASH+'history.csv',{cache:'no-store'}).then(r=>r.text());const rows=parseCSV(t).slice(1).filter(r=>r.length>=8);
@@ -402,6 +402,20 @@ return '<h1 class="t">'+L('الأرقام','Numbers')+'</h1><div class="lead">'+
 /* ACTIONS */
 function addPend(text,decision){const x={id:'p'+Date.now(),from:'mohamed',at:new Date().toISOString(),text,decision};pend.push(x);localStorage.setItem('pend',JSON.stringify(pend));sb('POST','messages',{card_id:x.id,role:decision?'mohamed_dec':'mohamed',body:text},{Prefer:'return=minimal'}).catch(()=>{})}
 function pushState(){localStorage.setItem('pick',JSON.stringify(pick));up('cards',[{id:'__state',data:{moves:mv,pick:pick},updated_at:new Date().toISOString()}])}
+let _sig='',_busy=false;
+async function fetchLive(){const d=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());return d}
+async function refreshAll(){if(_busy)return;_busy=true;try{
+await syncDown();
+const rows=await sb('GET','cards?id=in.(__board,__chat,__checks,__reviews)&select=id,data');
+const g=id=>{const r=rows.find(x=>x.id===id);return r&&r.data};
+const nb=g('__board'),nc=g('__chat');if(nb){nb.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});B=nb}if(nc)C=nc;
+if(g('__checks'))CHK=g('__checks');if(g('__reviews'))REV=g('__reviews');
+try{await loadLedger()}catch(e){}
+try{LIVE=await fetchLive()}catch(e){}
+const sig=JSON.stringify([B,C,CHK,REV,LEDG.length,LIVE&&LIVE.updated,LIVE&&LIVE.channels.map(c=>[c.id,c.subs,c.views,c.videos]),pend.length,Object.keys(mv).length]);
+if(sig!==_sig){_sig=sig;const ae=document.activeElement;const typing=ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')&&ae.value;
+if(!document.querySelector('.sheet.on')&&!typing&&![...document.querySelectorAll('video')].some(v=>(!v.paused||v.currentTime>0.3)))render()}
+}catch(e){}finally{_busy=false}}
 async function syncDown(first){const [st,ms]=await Promise.all([sb('GET','cards?id=eq.__state&select=data'),sb('GET','messages?select=id,card_id,role,body,created_at&order=created_at.asc&limit=500')]);const d=st&&st[0]&&st[0].data;if(d){Object.assign(mv,d.moves||{});Object.assign(pick,d.pick||{});localStorage.setItem('moves',JSON.stringify(mv))}else if(first&&(Object.keys(mv).length||Object.keys(pick).length))pushState();pend.length=0;(ms||[]).filter(m=>m.role==='mohamed'||m.role==='mohamed_dec').forEach(m=>pend.push({id:'s'+m.id,from:'mohamed',at:m.created_at,text:m.body,decision:m.role==='mohamed_dec'}));localStorage.setItem('pend',JSON.stringify(pend));B&&B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]})}
 const setStage=(c,s)=>{c.stage=s;mv[c.id]=s;localStorage.setItem('moves',JSON.stringify(mv));pushState()};
 async function signed(p){const t=await token();const r=await fetch(SB+'/storage/v1/object/sign/videos/'+p,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})});const j=await r.json();return SB+'/storage/v1'+j.signedURL}
