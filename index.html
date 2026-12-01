@@ -210,7 +210,7 @@ const backBtn=l=>'<button class="back" id="bk">'+svg('back')+l+'</button>';
 const topbar=()=>'<div class="tb"><button data-lang="1">'+(lang==='ar'?'English':'العربية')+'</button><button data-th="1" aria-label="theme">'+svg(theme==='dark'?'sun':'moon')+'</button></div>';
 function cardRow(c,sub){return '<button class="row" data-card="'+c.id+'"><span class="dot '+(c.stage==='approval'?'a':c.stage==='publish'?'o':'')+'"></span><span class="m"><b>'+ti(c)+'</b><small>'+(sub||sn(stage(c.stage)))+'</small></span>'+arrow+'</button>'}
 function render(){const m=$('#main');let h='';
-if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
+if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='lab')h=lab();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
 m.innerHTML='<div>'+topbar()+h+'</div>';bind();if((tab==='num'||(tab==='pipe'&&view&&(view.t==='pubs'||view.t==='pv')))&&LIVE&&!HIST)loadHist()}
 /* HOME */
 function home(){const need=by('approval'),prod=B.cards.filter(c=>live(c)&&!['approval','publish'].includes(c.stage));
@@ -220,6 +220,7 @@ else f='<div class="calm"><div class="c">✓</div><b style="font-size:22px">'+L(
 const ev=B.activity[0];
 return '<h1 class="t">'+L('أهلاً يا محمد','Hi Mohamed')+'</h1><div class="lead" style="margin-bottom:22px">'+new Date().toLocaleDateString(lang==='en'?'en-US':'ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</div>'+f+
 '<div style="margin-top:30px"><button class="q" data-go="pipe"><span class="n">'+prod.length+'</span><span class="m"><b>'+L('في الإنتاج دلوقتي','In production now')+'</b><small>'+L('شوف التفاصيل','See details')+'</small></span>'+arrow+'</button>'+
+'<button class="q" data-go="lab"><span class="n">✦</span><span class="m"><b>'+L('المعمل','Lab')+'</b><small>'+L('ملخص، أفكار، تجارب','Brief, ideas, experiments')+'</small></span>'+arrow+'</button>'+
 '<button class="q" data-go="num"><span class="n">'+(LIVE?fmt(LIVE.channels.reduce((a,c)=>a+(c.subs||0),0)):'…')+'</span><span class="m"><b>'+L('متابع على كل القنوات','Followers across all channels')+'</b><small>'+L('افتح الأرقام','Open numbers')+'</small></span>'+arrow+'</button>'+
 '<div class="q" style="cursor:default"><span class="m"><small>'+L('آخر خبر · ','Latest · ')+L(ev.t,ev.te||ev.t)+'</small><b style="font-size:16.5px;line-height:1.5">'+L(ev.x,ev.xe||ev.x)+'</b></span></div></div>'}
 /* PRODUCTION */
@@ -242,6 +243,8 @@ return backBtn(L('الإنتاج','Production'))+'<h1 class="t" style="font-size
 '<h2 class="s">'+L('الفيديو','Video')+'</h2><div class="card">'+(vs.length>1?'<div class="vars">'+vs.map(v=>'<button data-var="'+id+'|'+v.n+'" class="'+(v.n===(cur&&cur.n)?'on':'')+'">'+v.n+'</button>').join('')+'</div>':'')+
 (cur&&cur.video?'<video class="vid" controls playsinline preload="metadata" data-vp="'+cur.video+'"></video>'+(cur.note?'<div class="note" style="margin-top:8px">'+L(cur.note,cur.note_en||cur.note)+'</div>':''):'<div class="vph"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>'+L('الفيديو هيظهر هنا ويشتغل جوه الموقع أول ما يترفع.','The video will play here as soon as it is uploaded.')+'</span></div>')+
 (vs.length>1?'<button class="btn g" data-pickv="'+id+'" style="margin-top:12px">'+L('اختار النسخة '+(cur?cur.n:''),'Choose option '+(cur?cur.n:''))+'</button>':'')+'</div>'+
+'<h2 class="s">'+L('ملاحظة على لحظة في الفيديو','Note on a moment')+'</h2><div class="card"><textarea id="tnt" rows="2" placeholder="'+L('وقّف الفيديو عند اللحظة واكتب','Pause the video at the moment and write')+'" style="width:100%;margin-bottom:8px"></textarea><button class="btn g" data-tn="'+id+'">'+L('سجّل الملاحظة عند الثانية الحالية','Save note at current time')+'</button></div>'+
+'<h2 class="s">'+L('قبل النشر','Before publishing')+'</h2><div class="card">'+[['a','الصوت واضح','Audio is clear'],['b','الكابشن مقروء','Captions readable'],['c','العنوان على كل قناة جاهز','Title ready per channel'],['d','أول ٣ ثواني قوية','Strong first 3 seconds'],['e','مفيش اسم أو مصدر ظاهر','No source or name visible']].map(x=>'<button class="row" data-hc="'+id+x[0]+'"><span class="dot '+(localStorage.getItem('hc_'+id+x[0])?'o':'')+'"></span><span class="m"><b>'+L(x[1],x[2])+'</b></span></button>').join('')+'</div>'+
 '<div class="two" style="margin-top:18px">'+(ap?'<button class="btn" data-ok="'+id+'">'+L('موافق','Approve')+'</button>':'')+'<button class="btn g" data-cm="'+id+'" data-w="video" style="'+(ap?'':'grid-column:1/-1')+'">'+L('عايز تعديل / تعليق','Request changes / comment')+'</button></div>'+
 '<div class="note">'+L('تعليقاتك بتروح للشات وClaude بينفذ.','Your comments go to Chat and Claude acts on them.')+'</div>'}
 function pubsPage(){const l=fpubs();return backBtn(L('الإنتاج','Production'))+'<h1 class="t">'+L('الفيديوهات المنشورة','Published videos')+'</h1><div class="lead">'+L('دوس على فيديو تشوف إيه اللي حققه.','Tap a video to see what it achieved.')+'</div>'+psel_bar()+'<div class="list">'+(l.map((v,i)=>'<button class="row" data-pv="'+encodeURIComponent(v.key)+'"><span class="m"><b>'+v.title+'</b><small>'+cl(v.ch)+' · '+v.date+(v.likes!=null?' · ♥ '+fmt(v.likes):'')+'</small></span><span class="e" style="font-size:19px;color:var(--tx)">'+fmt(v.views)+'</span>'+arrow+'</button>').join('')||'<div class="none">'+L('لسه مفيش فيديوهات.','No videos yet.')+'</div>')+'</div>'}
@@ -256,6 +259,36 @@ return backBtn(L('الفيديوهات المنشورة','Published videos'))+'<
 '<div class="grid2">'+stat(L('المشاهدات','Views'),fmt(v.views),1)+stat(L('إعجابات','Likes'),fmt(v.likes))+stat(L('تعليقات','Comments'),fmt(v.comments))+stat(L('مشاهدات في اليوم','Views per day'),fmt(vpd))+stat(L('مقارنة بمتوسط القناة','Vs channel average'),'\u200E'+(rel>=0?'+':'')+rel+'%')+'</div>'+ch2+
 '<div style="margin-top:20px"><a class="btn" style="display:block;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">'+L('افتح الفيديو','Open the video')+'</a></div>'+
 '<div class="note">'+L('الداشبورد مش بيقيس زيادة المتابعين لكل فيديو، فمش معروضة هنا.','The dashboard does not measure follower gains per video, so that is not shown.')+'</div>'}
+
+/* LAB */
+let LAB=null,LABQ='';
+async function loadLab(){try{const r=await sb('GET','cards?id=eq.__lab&select=data');LAB=(r&&r[0]&&r[0].data)||{}}catch(e){LAB={}}['exp','dna','grow','why'].forEach(k=>LAB[k]=LAB[k]||[]);if(tab==='lab')render()}
+function saveLab(){up('cards',[{id:'__lab',data:LAB,updated_at:new Date().toISOString()}])}
+function labList(k,t,hint){const a=(LAB&&LAB[k])||[];return '<h2 class="s">'+t+'</h2><div class="card">'+(a.map((x,i)=>'<div class="note" style="display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;color:var(--tx)"><span>'+x.replace(/</g,'&lt;')+'</span><a data-ld="'+k+'|'+i+'" style="color:var(--mu)">×</a></div>').join('')||'<div class="none" style="padding:4px 0">'+hint+'</div>')+'<div style="display:flex;gap:8px;margin-top:8px"><input data-li="'+k+'" style="flex:1" placeholder="'+L('اكتب سطر واحد','One line')+'"><button class="btn g" data-la="'+k+'" style="width:auto;padding:0 16px">+</button></div></div>'}
+function words(t){return (t||'').replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2)}
+function guardRes(q){const w=words(q);if(w.length<2)return '';const all=[...B.cards.map(c=>({t:ti(c),src:L('على المنصة','On the board')})),...((LIVE&&LIVE.channels)||[]).flatMap(c=>(c.recent||[]).map(v=>({t:v.title,src:L('منشور','Published')})))];
+const hit=all.map(x=>{const xw=new Set(words(x.t));return {x,n:w.filter(a=>xw.has(a)).length}}).filter(h=>h.n>=Math.max(2,Math.ceil(w.length/2))).sort((a,b)=>b.n-a.n).slice(0,3);
+return hit.length?hit.map(h=>'<div class="note" style="color:var(--tx)">⚠ '+h.x.t.replace(/</g,'&lt;')+' <small>('+h.x.src+')</small></div>').join(''):'<div class="note">✓ '+L('مفيش فيديو شبهها.','Nothing similar found.')+'</div>'}
+function bestDay(){const vs=((LIVE&&LIVE.channels)||[]).flatMap(c=>c.recent||[]).filter(v=>v.published);if(vs.length<8)return L('محتاجين فيديوهات أكتر عشان نقترح وقت. دلوقتي '+vs.length+' بس.','Need more videos to suggest a time. Only '+vs.length+' so far.');
+const d={};vs.forEach(v=>{const k=new Date(v.published+'T12:00:00').getDay();(d[k]=d[k]||[]).push(v.views||0)});const names=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const r=Object.entries(d).filter(e=>e[1].length>=2).map(e=>[e[0],e[1].reduce((a,b)=>a+b,0)/e[1].length]).sort((a,b)=>b[1]-a[1]);if(!r.length)return L('لسه بدري.','Too early.');
+return L('أفضل يوم لحد دلوقتي: ','Best day so far: ')+names[r[0][0]]+' ('+fmt(Math.round(r[0][1]))+' '+L('مشاهدة في المتوسط','avg views')+'). '+L('الساعة مش متاحة في البيانات.','Hour is not in the data.')}
+function dailyBrief(){const n=by('approval').length,p=B.cards.filter(c=>live(c)&&!['approval','publish'].includes(c.stage)).length;const vs=((LIVE&&LIVE.channels)||[]).flatMap(c=>(c.recent||[]).map(v=>Object.assign({ch:c.id},v))).sort((a,b)=>(b.published||'').localeCompare(a.published||''));const top=vs.slice(0,1)[0];
+return '<div class="card"><div class="tt">'+L(n+' مستنيين موافقتك، '+p+' في الإنتاج.',n+' awaiting approval, '+p+' in production.')+'</div>'+(top?'<div class="note">'+L('آخر فيديو: ','Latest video: ')+top.title.replace(/</g,'&lt;')+' · '+fmt(top.views||0)+' '+L('مشاهدة','views')+'</div>':'')+'</div>'}
+function healthRows(){const vs=((LIVE&&LIVE.channels)||[]);return vs.map(c=>{const r=(c.recent||[]).slice().sort((a,b)=>(b.published||'').localeCompare(a.published||''));const last=r[0]?r[0].published:null;const days=last?Math.floor((Date.now()-new Date(last+'T12:00:00'))/864e5):null;return '<div class="note" style="color:var(--tx);margin:0 0 6px">'+cl(c.id)+': '+(days==null?L('مفيش نشر لسه','No posts yet'):L('آخر نشر من '+days+' يوم','last post '+days+' d ago'))+' · '+fmt(c.subs||0)+' '+L('متابع','followers')+'</div>'}).join('')}
+function lab(){if(!LAB){loadLab();return '<div class="none">…</div>'}
+const mq=localStorage.getItem('museq')||'';
+return '<button class="back" data-go="home">'+svg('back')+L('الرئيسية','Home')+'</button><h1 class="t">'+L('المعمل','Lab')+'</h1><div class="lead">'+L('أدوات صغيرة تساعد في القرار.','Small tools that help you decide.')+'</div>'+
+'<h2 class="s">'+L('ملخص اليوم','Daily brief')+'</h2>'+dailyBrief()+
+'<h2 class="s">'+L('صحة القنوات','Channel health')+'</h2><div class="card">'+healthRows()+'</div>'+
+'<h2 class="s">'+L('هل الفكرة اتعملت قبل كده؟','Already covered?')+'</h2><div class="card"><input id="gq" value="'+LABQ.replace(/"/g,'&quot;')+'" placeholder="'+L('اكتب عنوان الفكرة','Type the idea title')+'" style="width:100%"><div id="gr" style="margin-top:8px">'+guardRes(LABQ)+'</div></div>'+
+'<h2 class="s">'+L('أنسب وقت للنشر','Best time to post')+'</h2><div class="card"><div class="note" style="margin:0;color:var(--tx)">'+bestDay()+'</div></div>'+
+'<h2 class="s">'+L('رصيد Muse','Muse quota')+'</h2><div class="card"><div class="note" style="margin:0 0 8px">'+L('Muse مش بيوريلنا الرصيد تلقائياً. اكتب الباقي بإيدك.','Muse does not expose its quota automatically. Enter what is left by hand.')+'</div><input id="mq" value="'+mq+'" placeholder="'+L('مثلاً 12','e.g. 12')+'" style="width:100%"></div>'+
+'<h2 class="s">'+L('أسئلة من التعليقات','Questions from comments')+'</h2><div class="card"><div class="note" style="margin:0;color:var(--tx)">'+L('مصدر التعليقات مش متوصل. البيانات المتاحة أعداد التعليقات بس مش نصوصها.','No comment source is connected. The data has comment counts only, not the text.')+'</div></div>'+
+labList('why',L('ليه نجح؟ (بعد ٤٨ ساعة)','Why it worked (after 48h)'),L('اكتب ملاحظة بعد ما الفيديو ياخد ٤٨ ساعة.','Add a note once a video is 48h old.'))+
+labList('dna',L('مكتبة الأسلوب','Content DNA'),L('الحاجات اللي بتتكرر في الفيديوهات الناجحة.','What repeats in videos that win.'))+
+labList('exp',L('التجارب','Experiments'),L('جرّب حاجة واحدة في الفيديو الجاي.','Try one thing in the next video.'))+
+labList('grow',L('عقل النمو','Growth brain'),L('اللي اتعلمناه عن النمو.','What we learned about growth.'))}
 function pipe(){
 if(view&&view.t==='video')return videoPage(view.id);
 if(view&&view.t==='pubs')return pubsPage();
@@ -352,6 +385,11 @@ document.querySelectorAll('[data-ch]').forEach(e=>e.onclick=()=>go('ch',{id:e.da
 document.querySelectorAll('[data-nx]').forEach(e=>e.onclick=()=>{fi++;render()});
 document.querySelectorAll('[data-ok]').forEach(e=>e.onclick=()=>{const c=B.cards.find(x=>x.id===e.dataset.ok);setStage(c,'publish');addPend(L('وافقت على ','Approved ')+ti(c),true);toast(L('اتسجلت موافقتك. روح الشات لو عايز تبعتها لClaude','Approval saved. Open Chat to send it to Claude'));render()});
 document.querySelectorAll('[data-ed]').forEach(e=>e.onclick=()=>{const c=B.cards.find(x=>x.id===e.dataset.ed);openEdit(c)});
+document.querySelectorAll('[data-la]').forEach(e=>e.onclick=()=>{const k=e.dataset.la,i=document.querySelector('[data-li="'+k+'"]'),v=i.value.trim();if(!v)return;LAB[k].push(v);saveLab();render()});
+document.querySelectorAll('[data-ld]').forEach(e=>e.onclick=()=>{const[k,i]=e.dataset.ld.split('|');LAB[k].splice(+i,1);saveLab();render()});
+const gq=$('#gq');if(gq)gq.oninput=()=>{LABQ=gq.value;$('#gr').innerHTML=guardRes(LABQ)};const mq=$('#mq');if(mq)mq.oninput=()=>localStorage.setItem('museq',mq.value);
+document.querySelectorAll('[data-tn]').forEach(e=>e.onclick=()=>{const v=document.querySelector('video.vid');const t=v?Math.floor(v.currentTime):0;const tx=($('#tnt')||{}).value;if(!tx||!tx.trim())return toast(L('اكتب الملاحظة الأول','Write the note first'));const c=B.cards.find(x=>x.id===e.dataset.tn);addPend(L('ملاحظة على ','Note on ')+ti(c)+L(' عند ',' at ')+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' - '+tx.trim(),false);toast(L('اتسجلت في الشات','Saved to Chat'));$('#tnt').value=''});
+document.querySelectorAll('[data-hc]').forEach(e=>e.onclick=()=>{const k='hc_'+e.dataset.hc;localStorage.setItem(k,localStorage.getItem(k)?'':'1');render()});
 const bk=$('#bk');if(bk)bk.onclick=()=>{view=null;render();scrollTo(0,0)};
 if(tab==='chat'){const e=$('#msgs');e.scrollTop=e.scrollHeight;
 $('#snd').onclick=()=>{const v=$('#tx').value.trim();if(!v)return;addPend(v,$('#dc').checked);render()};
