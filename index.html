@@ -72,7 +72,7 @@ h2{font-size:22px;margin-bottom:4px}.sub{color:var(--mu);margin-bottom:16px;font
 .dec{border-color:var(--wa);background:#f59e0b12}.dec .tag{color:var(--wa);font-size:11.5px;font-weight:700}
 .pend{opacity:.75;border-style:dashed}
 .compose{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
-.compose textarea{resize:none;height:46px}
+.compose textarea{resize:none;height:46px;overflow:hidden}
 .compose button{background:var(--ac);border-radius:12px;padding:0 18px;height:46px;font-weight:600}
 .compose select{background:var(--s1);color:var(--tx);border:1px solid var(--bd);border-radius:12px;height:46px;padding:0 8px;font:inherit}
 .note{font-size:12px;color:var(--mu);margin-top:8px}
@@ -85,6 +85,10 @@ a.lnk{display:inline-block;margin-top:6px;color:#a5b4fc;text-decoration:none;fon
 .rec div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--mu)}.rec div b{color:var(--tx);font-weight:500}
 iframe{width:100%;height:calc(100vh - 220px);min-height:420px;border:1px solid var(--bd);border-radius:16px;background:#fff}
 .sec{margin-top:22px}
+.fun{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin:6px 0 10px}.fun i{display:block;min-width:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mu);margin-bottom:20px}.leg span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-inline-end:6px}
+.bar{height:4px;border-radius:9px;background:var(--s2);margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.rec div{flex-direction:column;gap:0}.rec div span{font-size:12px}
 .tl{list-style:none;padding:0}.tl li{padding:10px 0;border-bottom:1px solid var(--bd);display:flex;gap:10px;font-size:14px}
 </style></head><body>
 <div id="gate"><div class="gbox"><div class="logo">▶</div><h1>استوديو القنوات</h1><p>مساحة خاصة بالفريق. اكتب كلمة السر.</p>
@@ -105,7 +109,7 @@ const CH={"yt-ar":{n:"يوتيوب عربي",s:"السر ورا الشيء",h:"@
 "tt":{n:"تيك توك",s:"عربي",h:"@lehkedashorts",u:"https://www.tiktok.com/@lehkedashorts",p:"TikTok",c:"p-ar"},
 "ig":{n:"إنستجرام",s:"@lehk.edashorts",h:"@lehk.edashorts",u:"https://www.instagram.com/lehk.edashorts/",p:"Instagram",c:"p-ar"}};
 const DASH="https://mohamedmansy23.github.io/channels-dashboard/";
-const $=s=>document.querySelector(s);let B,C,tab='home',flt='all';
+const $=s=>document.querySelector(s);let B,C,tab='home',flt='all';const IC={'محمد':'م','Claude':'✦','Gemini':'G','ChatGPT':'◎'};
 const mv=JSON.parse(localStorage.getItem('moves')||'{}'),pend=JSON.parse(localStorage.getItem('pend')||'[]');
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function unlock(v){if(await sha(v)===HASH){localStorage.setItem('ok',HASH);$('#gate').style.display='none';$('#app').style.display='block';boot()}else$('#err').textContent='كلمة السر غلط'}
@@ -121,18 +125,20 @@ function render(){const m=$('#main');if(tab==='home')m.innerHTML=home();else if(
 function home(){const n=s=>B.cards.filter(c=>c.stage===s).length;const need=B.cards.filter(c=>c.stage==='approval');const prod=B.cards.filter(c=>!['publish','approval'].includes(c.stage)).length;
 return '<h2>صباح الخير يا محمد 👋</h2><div class="sub">نظرة سريعة على الاستوديو. آخر تحديث '+B.updated+'</div>'+
 '<div class="stats"><div class="stat"><b>'+n('approval')+'</b><span>مستنية موافقتك</span></div><div class="stat"><b>'+prod+'</b><span>قيد الإنتاج</span></div><div class="stat"><b>'+n('publish')+'</b><span>منشورة</span></div><div class="stat"><b>'+(CH['yt-ar'].subs+CH['yt-en'].subs)+'</b><span>مشتركين (يوتيوب)</span></div></div>'+
-'<h2 style="font-size:18px">محتاجة قرارك دلوقتي</h2><div class="sub">مفيش حاجة بتتنشر من غير موافقتك.</div><div class="grid">'+need.map(c=>'<div>'+cardH(c)+'<div class="note" style="margin:-4px 4px 8px">'+c.note+'</div></div>').join('')+'</div>'+
+funnel()+'<h2 style="font-size:18px">محتاجة قرارك دلوقتي</h2><div class="sub">مفيش حاجة بتتنشر من غير موافقتك.</div><div class="grid">'+need.map(c=>'<div>'+cardH(c)+'<div class="note" style="margin:-4px 4px 8px">'+c.note+'</div></div>').join('')+'</div>'+
 '<div class="sec"><h2 style="font-size:18px">آخر القرارات</h2><ul class="tl">'+C.messages.filter(x=>x.decision).map(x=>'<li>📌 <div>'+x.text+'</div></li>').join('')+'</ul></div>'}
+const COL=['#64748b','#38bdf8','#2dd4bf','#a78bfa','#f472b6','#fbbf24','#f59e0b','#34d399'];
+function funnel(){const t=B.cards.length;return '<h2 style="font-size:18px">صورة خط الإنتاج</h2><div class="fun">'+B.stages.map((s,i)=>{const n=B.cards.filter(c=>c.stage===s.id).length;return n?'<i style="flex:'+n+';background:'+COL[i]+'" title="'+s.ar+'"></i>':''}).join('')+'</div><div class="leg">'+B.stages.map((s,i)=>'<span style="--c:'+COL[i]+'">'+s.ar+' '+B.cards.filter(c=>c.stage===s.id).length+'</span>').join('')+'</div>'}
 function board(){const f=flt;const cs=B.cards.filter(c=>f==='all'||c.ch===f);
 return '<h2>خط الإنتاج</h2><div class="sub">8 مراحل من الفكرة للنشر. دوس على أي كارت لتفاصيله ونقله.</div><div class="filters">'+[['all','الكل'],['yt-ar','يوتيوب عربي'],['yt-en','يوتيوب إنجليزي']].map(x=>'<button class="chip '+(f===x[0]?'on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="board">'+B.stages.map(s=>{const l=cs.filter(c=>c.stage===s.id);return '<div class="col '+(s.id==='approval'&&l.length?'hl':'')+'"><h3>'+s.ar+'<em>'+l.length+'</em></h3>'+(l.map(cardH).join('')||'<div class="empty">فاضي</div>')+'</div>'}).join('')+'</div>'}
 function channels(){return '<h2>القنوات</h2><div class="sub">الأرقام من لوحة المتابعة (آخر تحديث 29 نوفمبر). مفيش أرقام مختلقة.</div><div class="grid">'+Object.entries(CH).map(([k,c])=>'<div class="ch"><span class="pill '+c.c+'">'+c.p+'</span><h3>'+c.s+'</h3><div class="h">'+c.h+'</div>'+
 (c.subs!=null?'<div class="big"><div><b>'+c.subs+'</b><span>مشترك</span></div><div><b>'+c.views.toLocaleString()+'</b><span>مشاهدة</span></div><div><b>'+c.vids+'</b><span>فيديو</span></div></div>':'<div class="note" style="margin:14px 0">لسه مفيش أرقام. القناة جاية بعد يوتيوب.</div>')+
-'<a class="lnk" href="'+c.u+'" target="_blank" rel="noopener">افتح القناة ↗</a>'+(B.cards.filter(x=>x.ch===k&&x.stage==='publish').length?'<div class="rec">'+B.cards.filter(x=>x.ch===k&&x.stage==='publish').map(x=>'<div><b>'+x.title+'</b><span>'+x.views+'</span></div>').join('')+'</div>':'')+'</div>').join('')+'</div>'}
+'<a class="lnk" href="'+c.u+'" target="_blank" rel="noopener">افتح القناة ↗</a>'+(B.cards.filter(x=>x.ch===k&&x.stage==='publish').length?'<div class="rec">'+B.cards.filter(x=>x.ch===k&&x.stage==='publish').map(x=>'<div><b>'+x.title+'</b><span>'+x.views.toLocaleString()+' مشاهدة</span><div class="bar"><i style="width:'+Math.max(3,Math.round(x.views/14.2))+'%"></i></div></div>').join('')+'</div>':'')+'</div>').join('')+'</div>'}
 function dash(){return '<h2>الأرقام</h2><div class="sub">لوحة المتابعة الحالية، جوه الاستوديو. <a class="lnk" style="margin:0" href="'+DASH+'" target="_blank" rel="noopener">افتحها لوحدها ↗</a></div><iframe src="'+DASH+'" title="dashboard" loading="lazy"></iframe>'}
 const ago=t=>new Date(t).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
-function msgH(x,p){const u=C.participants[x.from];return '<div class="m '+(x.from==='mohamed'?'me':'')+'"><i style="background:'+u.color+'">'+u.name[0]+'</i><div class="bub '+(x.decision?'dec':'')+(p?' pend':'')+'"><small><b style="color:'+u.color+'">'+u.name+'</b> · '+ago(x.at)+(p?' · على جهازك بس لحد ما Claude يسجلها':'')+'</small>'+(x.decision?'<div class="tag">📌 قرار</div>':'')+x.text.replace(/</g,'&lt;')+'</div></div>'}
-function chat(){return '<h2>الشات الدائم</h2><div class="sub">سجل القرارات بين الفريق. Gemini و ChatGPT بيشاركوا عن طريق Claude.</div><div class="who">'+Object.values(C.participants).map(u=>'<div class="av"><i style="background:'+u.color+'">'+u.name[0]+'</i>'+u.name+' · '+u.role+'</div>').join('')+'</div><div class="chat"><div class="msgs" id="msgs"></div><div class="compose"><textarea id="tx" placeholder="اكتب رسالة أو قرار..."></textarea><button id="snd">إرسال</button></div><div class="note"><label><input type="checkbox" id="dc" style="width:auto"> سجّلها كقرار 📌</label> · رسائلك بتتحفظ على جهازك وClaude بيثبتها في السجل الدائم.</div></div>'}
+function msgH(x,p){const u=C.participants[x.from];return '<div class="m '+(x.from==='mohamed'?'me':'')+'"><i style="background:'+u.color+'">'+(IC[u.name]||u.name[0])+'</i><div class="bub '+(x.decision?'dec':'')+(p?' pend':'')+'"><small><b style="color:'+u.color+'">'+u.name+'</b> · '+ago(x.at)+(p?' · على جهازك بس لحد ما Claude يسجلها':'')+'</small>'+(x.decision?'<div class="tag">📌 قرار</div>':'')+x.text.replace(/</g,'&lt;')+'</div></div>'}
+function chat(){return '<h2>الشات الدائم</h2><div class="sub">سجل القرارات بين الفريق. Gemini و ChatGPT بيشاركوا عن طريق Claude.</div><div class="who">'+Object.values(C.participants).map(u=>'<div class="av"><i style="background:'+u.color+'">'+(IC[u.name]||u.name[0])+'</i>'+u.name+' · '+u.role+'</div>').join('')+'</div><div class="chat"><div class="msgs" id="msgs"></div><div class="compose"><textarea id="tx" placeholder="اكتب رسالة أو قرار..."></textarea><button id="snd">إرسال</button></div><div class="note"><label><input type="checkbox" id="dc" style="width:auto"> سجّلها كقرار 📌</label> · رسائلك بتتحفظ على جهازك وClaude بيثبتها في السجل الدائم.</div></div>'}
 function chatInit(){const all=[...C.messages.map(x=>[x,0]),...pend.map(x=>[x,1])];$('#msgs').innerHTML=all.map(a=>msgH(a[0],a[1])).join('');const e=$('#msgs');e.scrollTop=e.scrollHeight;
 $('#snd').onclick=()=>{const v=$('#tx').value.trim();if(!v)return;pend.push({id:'p'+Date.now(),from:'mohamed',at:new Date().toISOString(),text:v,decision:$('#dc').checked});localStorage.setItem('pend',JSON.stringify(pend));chatInit();$('#tx').value=''}}
 function bind(){document.querySelectorAll('.card').forEach(e=>e.onclick=()=>openCard(e.dataset.id));document.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{flt=e.dataset.f;render()})}
