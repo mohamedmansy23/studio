@@ -1,1 +1,257 @@
-{"updated":"2026-12-01","stages":[{"id":"ideas","ar":"أفكار","en":"Ideas"},{"id":"scripts","ar":"سكريبتات","en":"Scripts"},{"id":"voice","ar":"تعليق صوتي","en":"Voiceover"},{"id":"clips","ar":"كليبات (Muse)","en":"Clips (Muse)"},{"id":"montage","ar":"مونتاج","en":"Editing"},{"id":"qa","ar":"فحص جودة","en":"Quality check"},{"id":"approval","ar":"موافقتك","en":"Your approval"},{"id":"publish","ar":"نشر","en":"Published"}],"cards":[{"id":"B1","title":"كرات البرتقال (B1)","ch":"yt-en","stage":"approval","note":"النسخة v4 جاهزة: 51 ثانية، مع الصوت الجديد. مستنية موافقتك.","tag":"جاهز للنشر","title_en":"Orange balls (B1)","note_en":"Version v4 is ready: 51 seconds, with the new voice. Waiting for your approval."},{"id":"A2","title":"التبريد (A2)","ch":"yt-ar","stage":"approval","note":"النسخة v3 خلصت. مستنية موافقتك.","tag":"جاهز للنشر","title_en":"Cooling (A2)","note_en":"Version v3 is done. Waiting for your approval."},{"id":"B2","title":"الإطارات (B2)","ch":"yt-en","stage":"clips","note":"إعادة بناء بعد ملاحظتك. كليبات v3 في طابور Muse.","tag":"تعديل","title_en":"Tires (B2)","note_en":"Rebuilt after your feedback. v3 clips are in the Muse queue."},{"id":"AR01","title":"الكولا (AR01)","ch":"yt-ar","stage":"clips","note":"كليبات v2 في الطابور بعد الإطارات.","tag":"تعديل","title_en":"Cola (AR01)","note_en":"v2 clips are queued after Tires."},{"id":"AR02","title":"الأحجار المتحركة (AR02)","ch":"yt-ar","stage":"clips","note":"سكريبت v2 جاهز. 3 كليبات بديلة في الطابور: stones_shot3v2 إلى 5v2.","tag":"تعديل","title_en":"Moving stones (AR02)","note_en":"Script v2 is ready. 3 replacement clips queued: stones_shot3v2 to 5v2."},{"id":"AR03","title":"ديرينكويو (AR03)","ch":"yt-ar","stage":"scripts","note":"تعديلاتك قيد التنفيذ.","tag":"تعديل","title_en":"Derinkuyu (AR03)","note_en":"Your edits are in progress."},{"id":"MT","title":"التركي الميكانيكي (Mechanical Turk)","ch":"yt-en","stage":"clips","note":"مستني shot7 من Muse، وبعدها التجميع.","tag":"قيد الإنتاج","title_en":"Mechanical Turk","note_en":"Waiting for shot7 from Muse, then assembly."},{"id":"AI-ROBOT","title":"دفعة AI: robotword 4-7","ch":"yt-en","stage":"clips","note":"في الطابور.","tag":"دفعة AI","title_en":"AI batch: robotword 4-7","note_en":"In the queue."},{"id":"AI-TAY","title":"دفعة AI: tay 1-7","ch":"yt-en","stage":"ideas","note":"الفكرة لسه مستنية موافقتك قبل التوليد.","tag":"دفعة AI","title_en":"AI batch: tay 1-7","note_en":"The idea is waiting for your approval before generation."},{"id":"AI-KNOCK","title":"دفعة AI: knockwood 1-7","ch":"yt-ar","stage":"ideas","note":"الفكرة لسه مستنية موافقتك قبل التوليد.","tag":"دفعة AI","title_en":"AI batch: knockwood 1-7","note_en":"The idea is waiting for your approval before generation."}],"activity":[{"t":"النهارده","x":"B1 كرات البرتقال: النسخة v4 جاهزة (51 ثانية) مع الصوت الجديد","te":"Today","xe":"B1 Orange balls: version v4 is ready (51 seconds) with the new voice"},{"t":"النهارده","x":"AR02 الأحجار المتحركة: سكريبت v2 جاهز و3 كليبات بديلة في الطابور","te":"Today","xe":"AR02 Moving stones: script v2 is ready and 3 replacement clips are queued"},{"t":"أمس","x":"اتنشرت فيديوهات جديدة على يوتيوب وتيك توك","te":"Yesterday","xe":"New videos were published on YouTube and TikTok"}]}
+{
+ "updated": "2026-12-01",
+ "stages": [
+  {
+   "id": "ideas",
+   "ar": "أفكار",
+   "en": "Ideas"
+  },
+  {
+   "id": "scripts",
+   "ar": "سكريبتات",
+   "en": "Scripts"
+  },
+  {
+   "id": "voice",
+   "ar": "تعليق صوتي",
+   "en": "Voiceover"
+  },
+  {
+   "id": "clips",
+   "ar": "كليبات (Muse)",
+   "en": "Clips (Muse)"
+  },
+  {
+   "id": "montage",
+   "ar": "مونتاج",
+   "en": "Editing"
+  },
+  {
+   "id": "qa",
+   "ar": "فحص جودة",
+   "en": "Quality check"
+  },
+  {
+   "id": "approval",
+   "ar": "موافقتك",
+   "en": "Your approval"
+  },
+  {
+   "id": "publish",
+   "ar": "نشر",
+   "en": "Published"
+  }
+ ],
+ "cards": [
+  {
+   "id": "B1",
+   "title": "كرات البرتقال (B1)",
+   "ch": "yt-ar",
+   "stage": "approval",
+   "note": "النسخة v4 جاهزة: 51 ثانية، مع الصوت الجديد. مستنية موافقتك.",
+   "tag": "جاهز للنشر",
+   "title_en": "Orange balls (B1)",
+   "note_en": "Version v4 is ready: 51 seconds, with the new voice. Waiting for your approval.",
+   "targets": [
+    "yt-ar",
+    "tt",
+    "ig"
+   ],
+   "titles": {
+    "yt-ar": "الكرات البرتقالية على الأسلاك... إيه لازمتها؟",
+    "tt": "الكرات البرتقالية على الأسلاك... إيه لازمتها؟ ⚠️ #علوم #هندسة #معلومة",
+    "ig": "الكرات البرتقالية على الأسلاك... إيه لازمتها؟ ⚠️ #علوم #هندسة #معلومة"
+   },
+   "script": "عمرك سألت نفسك الكرات البرتقالية دي إيه لازمتها؟ تخيّل إنك طيار هليكوبتر بتعدّي بين جبلين على ارتفاع واطي. المنظر قدامك هادي، ومفيش أي حاجة باينة. بس في الواقع فيه أسلاك كهربا ممدودة قدّامك، وفي الأغلب مش بتبان وسط الأرض والمنظر. عشان كده بتلاقي على بعض الأسلاك كور كبيرة، برتقانية أو صفرا أو بيضا. دي علامات رؤية بتتحط عشان الطيارين يشوفوا مكان الأسلاك، وتلاقيها غالباً قرب ممرات الجبال والوديان العميقة وتقاطعات الطرق السريعة وحوالين المطارات. والكورة الواحدة وزنها ١٧ رطل. وفي الأسلاك الطويلة فوق الوديان والبحيرات والأنهار، الإرشادات بتقول إن قطر العلامة ما يقلّش عن ٩١ سم. يعني الكور دي مش زينة، دي إشارة تحذير للي بيطير. المرة الجاية تشوفها، افتكر إن فيه حد فوق بيعتمد عليها.",
+   "variants": [
+    {
+     "n": 1,
+     "video": "1-B1_v4.mp4",
+     "note": "v4 · 51 ثانية · 720×1280",
+     "note_en": "v4 · 51 s · 720x1280"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "التبريد (A2)",
+   "ch": "yt-ar",
+   "stage": "approval",
+   "note": "النسخة v3 خلصت. مستنية موافقتك.",
+   "tag": "جاهز للنشر",
+   "title_en": "Cooling (A2)",
+   "note_en": "Version v3 is done. Waiting for your approval.",
+   "targets": [
+    "yt-ar",
+    "tt",
+    "ig"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": [
+    {
+     "n": 1,
+     "video": "2-A2_v3.mp4",
+     "note": "v3 · 56 ثانية · 720×1280",
+     "note_en": "v3 · 56 s · 720x1280"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "الإطارات (B2)",
+   "ch": "yt-en",
+   "stage": "clips",
+   "note": "إعادة بناء بعد ملاحظتك. كليبات v3 في طابور Muse.",
+   "tag": "تعديل",
+   "title_en": "Tires (B2)",
+   "note_en": "Rebuilt after your feedback. v3 clips are in the Muse queue.",
+   "targets": [
+    "yt-en"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "AR01",
+   "title": "الكولا (AR01)",
+   "ch": "yt-ar",
+   "stage": "clips",
+   "note": "كليبات v2 في الطابور بعد الإطارات.",
+   "tag": "تعديل",
+   "title_en": "Cola (AR01)",
+   "note_en": "v2 clips are queued after Tires.",
+   "targets": [
+    "yt-ar",
+    "tt",
+    "ig"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "AR02",
+   "title": "الأحجار المتحركة (AR02)",
+   "ch": "yt-ar",
+   "stage": "clips",
+   "note": "سكريبت v2 جاهز. 3 كليبات بديلة في الطابور: stones_shot3v2 إلى 5v2.",
+   "tag": "تعديل",
+   "title_en": "Moving stones (AR02)",
+   "note_en": "Script v2 is ready. 3 replacement clips queued: stones_shot3v2 to 5v2.",
+   "targets": [
+    "yt-ar",
+    "tt",
+    "ig"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "AR03",
+   "title": "ديرينكويو (AR03)",
+   "ch": "yt-ar",
+   "stage": "scripts",
+   "note": "تعديلاتك قيد التنفيذ.",
+   "tag": "تعديل",
+   "title_en": "Derinkuyu (AR03)",
+   "note_en": "Your edits are in progress.",
+   "targets": [
+    "yt-ar",
+    "tt",
+    "ig"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "MT",
+   "title": "التركي الميكانيكي (Mechanical Turk)",
+   "ch": "yt-en",
+   "stage": "clips",
+   "note": "مستني shot7 من Muse، وبعدها التجميع.",
+   "tag": "قيد الإنتاج",
+   "title_en": "Mechanical Turk",
+   "note_en": "Waiting for shot7 from Muse, then assembly.",
+   "targets": [
+    "yt-en"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "AI-ROBOT",
+   "title": "دفعة AI: robotword 4-7",
+   "ch": "yt-en",
+   "stage": "clips",
+   "note": "في الطابور.",
+   "tag": "دفعة AI",
+   "title_en": "AI batch: robotword 4-7",
+   "note_en": "In the queue.",
+   "targets": [
+    "yt-en"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "AI-TAY",
+   "title": "دفعة AI: tay 1-7",
+   "ch": "yt-en",
+   "stage": "ideas",
+   "note": "الفكرة لسه مستنية موافقتك قبل التوليد.",
+   "tag": "دفعة AI",
+   "title_en": "AI batch: tay 1-7",
+   "note_en": "The idea is waiting for your approval before generation.",
+   "targets": [
+    "yt-en"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  },
+  {
+   "id": "AI-KNOCK",
+   "title": "دفعة AI: knockwood 1-7",
+   "ch": "yt-ar",
+   "stage": "ideas",
+   "note": "الفكرة لسه مستنية موافقتك قبل التوليد.",
+   "tag": "دفعة AI",
+   "title_en": "AI batch: knockwood 1-7",
+   "note_en": "The idea is waiting for your approval before generation.",
+   "targets": [
+    "yt-ar",
+    "tt",
+    "ig"
+   ],
+   "titles": {},
+   "script": "",
+   "variants": []
+  }
+ ],
+ "activity": [
+  {
+   "t": "النهارده",
+   "x": "B1 كرات البرتقال: النسخة v4 جاهزة (51 ثانية) مع الصوت الجديد",
+   "te": "Today",
+   "xe": "B1 Orange balls: version v4 is ready (51 seconds) with the new voice"
+  },
+  {
+   "t": "النهارده",
+   "x": "AR02 الأحجار المتحركة: سكريبت v2 جاهز و3 كليبات بديلة في الطابور",
+   "te": "Today",
+   "xe": "AR02 Moving stones: script v2 is ready and 3 replacement clips are queued"
+  },
+  {
+   "t": "أمس",
+   "x": "اتنشرت فيديوهات جديدة على يوتيوب وتيك توك",
+   "te": "Yesterday",
+   "xe": "New videos were published on YouTube and TikTok"
+  }
+ ]
+}
