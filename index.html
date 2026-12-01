@@ -195,7 +195,7 @@ async function start(){$('#gate').style.display='none';$('#app').style.display='
 const _rows=await sb('GET','cards?id=in.(__board,__chat)&select=id,data');B=_rows.find(r=>r.id==='__board').data;C=_rows.find(r=>r.id==='__chat').data;
 try{await syncDown(true)}catch(e){if(String(e.message).includes('session')||String(e.message).includes('db 401')){localStorage.removeItem('ses');SES=null;$('#app').style.display='none';$('#gate').style.display='flex';return}}
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
-go('home');loadLab();setInterval(()=>{if(!document.hidden)syncDown().then(()=>{if(!document.querySelector('.sheet.on'))render()}).catch(()=>{})},25000);
+go('home');loadLab();setInterval(()=>{if(!document.hidden)syncDown().then(()=>{if(!document.querySelector('.sheet.on')&&![...document.querySelectorAll('video')].some(v=>(!v.paused||v.currentTime>0.3)))render()}).catch(()=>{})},25000);
 try{LIVE=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());LIVE.channels=LIVE.channels.map(c=>c.id==='ig'?{id:'ig',subs:0,views:0,videos:0,recent:[],target:c.target}:c);render()}catch(e){}}
 function go(t,v){tab=t;view=v||null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
