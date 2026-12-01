@@ -199,7 +199,7 @@ try{await syncDown(true)}catch(e){if(String(e.message).includes('session')||Stri
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
 go('home');loadLab();setInterval(()=>{if(!document.hidden)refreshAll()},25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});window.addEventListener('online',()=>refreshAll());
 try{LIVE=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());render()}catch(e){}}
-function go(t,v){tab=t;view=v||null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
+function go(t,v){tab=t;view=v||null;if(t==='rb')RB=null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const stage=id=>B.stages.find(s=>s.id===id)||{ar:'',en:''},sn=s=>L(s.ar,s.en);
 const ti=c=>L(c.title,c.title_en||c.title),no=c=>L(c.note,c.note_en||c.note);
@@ -213,7 +213,7 @@ const backBtn=l=>'<button class="back" id="bk">'+svg('back')+l+'</button>';
 const topbar=()=>'<div class="tb"><button data-lang="1">'+(lang==='ar'?'English':'العربية')+'</button><button data-th="1" aria-label="theme">'+svg(theme==='dark'?'sun':'moon')+'</button><button data-lo="1">'+L('خروج','Log out')+'</button></div>';
 function cardRow(c,sub){return '<button class="row" data-card="'+c.id+'"><span class="dot '+(c.stage==='approval'?'a':c.stage==='publish'?'o':'')+'"></span><span class="m"><b>'+ti(c)+'</b><small>'+(sub||sn(stage(c.stage)))+'</small></span>'+arrow+'</button>'}
 function render(){shell();const m=$('#main');let h='';
-if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='lab')h=lab();else if(tab==='room')h=room();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
+if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='lab')h=lab();else if(tab==='room')h=room();else if(tab==='rb')h=runbook();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
 m.innerHTML='<div>'+topbar()+h+'</div>';bind();if((tab==='num'||(tab==='pipe'&&view&&(view.t==='pubs'||view.t==='pv')))&&LIVE&&!HIST)loadHist()}
 /* HOME */
 function home(){const need=by('approval'),prod=B.cards.filter(c=>live(c)&&!['approval','publish'].includes(c.stage));
@@ -224,6 +224,7 @@ const ev=(B.activity||[])[0];
 return '<h1 class="t">'+L('أهلاً يا محمد','Hi Mohamed')+'</h1><div class="lead" style="margin-bottom:22px">'+new Date().toLocaleDateString(lang==='en'?'en-US':'ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</div>'+yline()+freezeBanner()+f+
 '<div style="margin-top:30px"><button class="q" data-go="pipe"><span class="n">'+prod.length+'</span><span class="m"><b>'+L('في الإنتاج دلوقتي','In production now')+'</b><small>'+L('شوف التفاصيل','See details')+'</small></span>'+arrow+'</button>'+
 '<button class="q" data-go="lab"><span class="n">✦</span><span class="m"><b>'+L('المعمل','Lab')+'</b><small>'+L('ملخص، أفكار، تجارب','Brief, ideas, experiments')+'</small></span>'+arrow+'</button>'+
+'<button class="q" data-go="rb"><span class="n">☰</span><span class="m"><b>'+L('الدليل والحالة','Runbook and state')+'</b><small>'+L('كل اللي حصل والحالة وطريقة الاستئناف','Everything done, current state, how to resume')+'</small></span>'+arrow+'</button>'+
 '<button class="q" data-go="num"><span class="n">'+(LIVE?fmt(LIVE.channels.reduce((a,c)=>a+(c.subs||0),0)):'…')+'</span><span class="m"><b>'+L('متابع على كل القنوات','Followers across all channels')+'</b><small>'+L('افتح الأرقام','Open numbers')+'</small></span>'+arrow+'</button>'+
 (ev?'<div class="q" style="cursor:default"><span class="m"><small>'+L('آخر خبر · ','Latest · ')+L(ev.t,ev.te||ev.t)+'</small><b style="font-size:16.5px;line-height:1.5">'+L(ev.x,ev.xe||ev.x)+'</b></span></div>':'')+'</div>'}
 /* PRODUCTION */
@@ -352,6 +353,17 @@ return '<h1 class="t">'+L('غرفة الفريق','Team room')+'</h1><div class=
 '<div class="sub"><span>'+L('معاينة للشكل: الرسائل دي أمثلة، والرد هيتفعّل بعد ما تعتمد الصفحة.','Layout preview: these messages are examples, replies switch on once you approve the page.')+'</span></div></div>'}
 function msg(x,p){const nm=IC()[x.from];return '<div class="m1 '+(x.from==='mohamed'?'me ':'')+(x.decision?'dec ':'')+(p?'pend':'')+'"><div class="who"><b>'+nm+'</b><span>'+time(x.at)+(p?L(' · لسه ما اتثبتش',' · not saved yet'):'')+'</span></div>'+(x.decision?'<div class="tag">'+L('قرار','Decision')+'</div>':'')+'<div class="tx">'+L(x.text,x.text_en||x.text).replace(/</g,'&lt;')+'</div></div>'}
 function chat(){return '<h1 class="t">'+L('الشات','Chat')+'</h1><div class="lead">'+L('سجل دائم للقرارات. Gemini و ChatGPT بيتكلموا عن طريق Claude.','A permanent log of decisions. Gemini and ChatGPT speak through Claude.')+'</div><div class="chat"><div class="msgs" id="msgs">'+[...C.messages.map(x=>msg(x,0)),...pend.map(x=>msg(x,1))].join('')+'</div><div class="comp"><textarea id="tx" placeholder="'+L('اكتب رسالة...','Write a message...')+'"></textarea><button id="snd">'+L('إرسال','Send')+'</button></div><div class="sub"><label><input type="checkbox" id="dc"> '+L('سجّلها كقرار','Log as decision')+'</label>'+(pend.length?'<a id="cp">'+L('انسخ الرسائل الجديدة','Copy new messages')+'</a>':'<span>'+L('بتتحفظ على جهازك','Saved on your device')+'</span>')+'</div></div>'}
+
+/* RUNBOOK */
+let RB=null;
+const RBK=[['resume','طريقة الاستئناف','How to resume'],['state','الحالة الحالية','Current state'],['rules','القواعد الثابتة','Standing rules'],['process','خطوات صناعة الفيديو','Video steps'],['targets','الأهداف','Targets'],['roster','الفريق: مين مسؤول عن إيه','Roster'],['log','سجل الخطوات','Step log'],['changelog','سجل التعديلات','Changelog']];
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadRb(){try{const r=await sb('GET','cards?id=like.__rb_*&select=id,data');RB={};(r||[]).forEach(x=>{RB[x.id.slice(5)]=x.data})}catch(e){RB={}}if(tab==='rb')render()}
+function runbook(){if(!RB){loadRb();return backBtn(L('الرئيسية','Home')).replace('id="bk"','data-go="home"')+'<h1 class="t">'+L('الدليل والحالة','Runbook and state')+'</h1><div class="lead">…</div>'}
+const k=view&&view.k;
+if(k&&RB[k]){const d=RB[k],nm=RBK.find(x=>x[0]===k);
+return backBtn(L('الدليل','Runbook'))+'<h1 class="t">'+esc(d.title||nm[1])+'</h1><div class="lead">'+esc(d.intro||'')+'</div>'+(d.items||[]).map(it=>'<div class="card" style="margin:0 0 12px;padding:18px">'+(it.d?'<div class="note" style="margin:0 0 6px">'+esc(it.d)+'</div>':'')+'<div class="tt" style="font-size:17px">'+esc(it.t)+'</div><p style="margin:8px 0 0;line-height:1.8">'+esc(it.b)+'</p></div>').join('')+'<div class="note">'+L('آخر تحديث: ','Last updated: ')+esc(d.updated||'')+'</div>'}
+return '<button class="back" data-go="home">'+svg('back')+L('الرئيسية','Home')+'</button><h1 class="t">'+L('الدليل والحالة','Runbook and state')+'</h1><div class="lead">'+L('لو الذاكرة ضاعت، ابدأ من أول واحد.','If memory is lost, start with the first one.')+'</div>'+RBK.map((x,i)=>{const d=RB[x[0]]||{};return '<button class="q" data-rb="'+x[0]+'"><span class="n">'+(i+1)+'</span><span class="m"><b>'+L(x[1],x[2])+'</b><small>'+((d.items||[]).length?(d.items.length+L(' بند',' items')):L('لسه فاضي','empty'))+'</small></span>'+arrow+'</button>'}).join('')}
 /* CHANNELS */
 function chans(){
 return '<h1 class="t">'+L('القنوات','Channels')+'</h1><div class="lead">'+L('دوس على قناة تشوف صفحتها كاملة.','Tap a channel to open its page.')+'</div>'+Object.keys(CH).map(id=>{const m=CH[id],c=chn(id);return '<button class="tile" data-ch="'+id+'" style="background:'+tn(m)+'"><span class="av" style="background:var(--avbg);color:'+ik(m)+'">'+avi(id)+'</span><span class="m"><b>'+cn(id)+'</b><small>'+ck(id)+'</small></span><span class="e"><b>'+(c?fmt(c.subs):'…')+'</b>'+cu(id)+'</span></button>'}).join('')}
@@ -456,7 +468,7 @@ document.querySelectorAll('[data-isc]').forEach(e=>e.onclick=()=>{const[id,k]=e.
 document.querySelectorAll('[data-qup],[data-qdn]').forEach(e=>e.onclick=()=>{const id=e.dataset.qup||e.dataset.qdn;const q=B.cards.filter(c=>c.stage==='publish');const o=(LAB.queue||[]).filter(x=>q.find(c=>c.id===x));q.forEach(c=>{if(!o.includes(c.id))o.push(c.id)});const i=o.indexOf(id);if(e.dataset.qup&&i>0){o.splice(i,1);o.splice(i-1,0,id)}if(e.dataset.qdn&&i<o.length-1){o.splice(i,1);o.splice(i+1,0,id)}LAB.queue=o;saveLab();render()});
 document.querySelectorAll('[data-win]').forEach(e=>e.onclick=()=>{LAB.exp.push(L('كرر فورمات: ','Repeat format: ')+e.dataset.win);saveLab();addPend(L('قررت أكرر فورمات الفيديو الكسبان: ','Repeating the winning format: ')+e.dataset.win,true);toast(L('اتسجل في التجارب والشات','Saved to Experiments and Chat'));render()});
 document.querySelectorAll('[data-ap]').forEach(e=>e.onclick=()=>{LAB.autopilot=!LAB.autopilot;saveLab();render()});
-const bk=$('#bk');if(bk)bk.onclick=()=>{view=null;render();scrollTo(0,0)};
+document.querySelectorAll('[data-rb]').forEach(e=>e.onclick=()=>{view={k:e.dataset.rb};render();scrollTo(0,0)});const bk=$('#bk');if(bk)bk.onclick=()=>{view=null;render();scrollTo(0,0)};
 const rs=$('#rsnd');if(rs)rs.onclick=()=>toast(L('دي معاينة بس — الردود هتتفعل بعد ما تعتمد الشكل','Preview only — replies go live once you approve the look'));
 if(tab==='chat'||tab==='room'){const e=$('#msgs');if(e)e.scrollTop=e.scrollHeight;
 $('#snd').onclick=()=>{const v=$('#tx').value.trim();if(!v)return;addPend(v,$('#dc').checked);render()};
