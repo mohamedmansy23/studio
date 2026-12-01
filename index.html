@@ -95,6 +95,33 @@ iframe{width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-r
  main{margin-right:220px;max-width:none;padding:44px 56px 60px}main>div{max-width:720px;margin:0 auto}
  .chat{height:calc(100vh - 270px)}.col{flex:0 0 280px}.board{margin:0;padding-inline:0}
 }
+.av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.tile{display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;margin-bottom:12px;cursor:pointer;width:100%;text-decoration:none;color:inherit}
+.tile .m{flex:1;min-width:0}.tile b{display:block;font-size:18px;font-weight:600}.tile small{display:block;color:var(--mu);font-size:14px}
+.tile .e{font-size:15px;color:var(--mu);text-align:left}.tile .e b{font-size:22px;color:var(--tx)}
+.hdr{border-radius:24px;padding:24px 22px;margin-bottom:18px;display:flex;gap:16px;align-items:center}
+.hdr .av{width:64px;height:64px;font-size:28px;border-radius:20px}.hdr h1{font-size:26px;font-weight:700;line-height:1.25}.hdr small{color:var(--mu);display:block;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.kp div{background:var(--s);border-radius:18px;padding:16px 10px;text-align:center}.kp b{display:block;font-size:24px;font-weight:700}.kp span{color:var(--mu);font-size:13.5px}
+.big{background:var(--s);border-radius:22px;padding:24px;margin-bottom:12px}.big b{font-size:44px;font-weight:700;display:block;line-height:1.1}.big span{color:var(--mu);font-size:15px}
+.focus{background:var(--s);border:1px solid var(--ln);border-radius:26px;padding:26px 22px;margin-bottom:10px}
+.focus .k{color:var(--ac);font-size:14px;font-weight:600;margin-bottom:10px}.focus h2{font-size:26px;font-weight:700;line-height:1.35;margin-bottom:8px}
+.focus p{color:var(--mu);margin-bottom:22px;font-size:16.5px}
+.step{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:14px;margin-top:14px}.step a{color:var(--ac);cursor:pointer;font-size:15px}
+.calm{text-align:center;padding:50px 10px}.calm .c{width:64px;height:64px;border-radius:50%;background:#1b2a25;color:var(--ok);display:grid;place-items:center;margin:0 auto 16px;font-size:30px}
+.q{display:flex;align-items:center;gap:14px;padding:20px 4px;width:100%;border-top:1px solid var(--ln);cursor:pointer}.q:first-of-type{border-top:0}
+.q .m{flex:1}.q b{display:block;font-weight:500;font-size:18px}.q small{color:var(--mu);font-size:14.5px;display:block}
+.q .n{font-size:26px;font-weight:700;color:var(--tx)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#2a2f3c;color:#fff;padding:13px 20px;border-radius:99px;font-size:15px;z-index:60;box-shadow:0 8px 30px #0008;max-width:90%}
+.vrow{padding:16px 4px;border-top:1px solid var(--ln)}.vrow:first-child{border-top:0}.vrow b{font-weight:500;font-size:16.5px;display:block}.vrow small{color:var(--mu);font-size:13.5px}
+.vrow .bar{margin-top:8px}
+.chart{background:var(--s);border-radius:22px;padding:18px 14px 12px;margin-bottom:12px}.chart svg{width:100%;height:auto;stroke:none;display:block}
+.chart .cap{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;padding:6px 6px 0}
+.hb{margin:12px 0}.hb .l{display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:6px}.hb .l span{color:var(--mu)}
+.hb .bar{height:10px;margin:0}
+.ring{display:flex;align-items:center;gap:18px}.ring svg{width:88px;height:88px;flex:none;stroke:none}.ring b{font-size:26px;display:block}.ring span{color:var(--mu);font-size:15px}
+.ct{color:var(--mu);font-size:14px;margin:4px 0 10px}
+@media(min-width:900px){nav button{font-size:16px}}
 </style></head><body>
 <div id="gate"><div class="gbox"><div class="logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h1>استوديو القنوات</h1><p>مساحة خاصة بالفريق</p>
 <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password"><div class="err" id="err"></div><button class="btn" id="go">دخول</button></div></div>
@@ -105,16 +132,18 @@ const HASH='bee111eca90c948fa76c0147870d9d6e44c7a589a6805292637e9537f941292e';
 const $=s=>document.querySelector(s);
 const ICO={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',pipe:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',ch:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',back:'<path d="M9 6l6 6-6 6"/>'};
 const svg=n=>'<svg viewBox="0 0 24 24">'+ICO[n]+'</svg>';
-const TABS=[['home','الرئيسية','home'],['pipe','الإنتاج','pipe'],['chat','الشات','chat'],['ch','القنوات','ch']];
-const CH={"yt-ar":{n:"السر ورا الشيء",k:"يوتيوب عربي",h:"@LehKedaShorts",u:"https://www.youtube.com/@LehKedaShorts",subs:17,views:3256},
-"yt-en":{n:"Why It Works",k:"يوتيوب إنجليزي",h:"@SimplyEngineeredHQ",u:"https://www.youtube.com/@SimplyEngineeredHQ",subs:13,views:3389},
-"tt":{n:"تيك توك",k:"عربي",h:"@lehkedashorts",u:"https://www.tiktok.com/@lehkedashorts"},
-"ig":{n:"إنستجرام",k:"عربي",h:"@lehk.edashorts",u:"https://www.instagram.com/lehk.edashorts/"}};
-const DASH="https://mohamedmansy23.github.io/channels-dashboard/";
+ICO.num='<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>';
+const TABS=[['home','الرئيسية','home'],['pipe','الإنتاج','pipe'],['chat','الشات','chat'],['ch','القنوات','ch'],['num','الأرقام','num']];
+const CHM={"yt-ar":{n:"السر ورا الشيء",k:"يوتيوب · عربي",h:"@LehKedaShorts",u:"https://www.youtube.com/@LehKedaShorts",tint:"#2b1a1f",ink:"#ff9a9a",g:"ع",unit:"مشترك",bl:"شورتس بالعربي: ليه الحاجات بتشتغل كده."},
+"yt-en":{n:"Why It Works",k:"يوتيوب · إنجليزي",h:"@SimplyEngineeredHQ",u:"https://www.youtube.com/@SimplyEngineeredHQ",tint:"#16212e",ink:"#85c8ff",g:"W",unit:"مشترك",bl:"شورتس بالإنجليزي، نفس الفكرة."},
+"tt":{n:"تيك توك",k:"تيك توك · عربي",h:"@lehkedashorts",u:"https://www.tiktok.com/@lehkedashorts",tint:"#13262a",ink:"#6ce6d6",g:"T",unit:"متابع",bl:"نفس المحتوى بعد يوتيوب."},
+"ig":{n:"إنستجرام",k:"إنستجرام · ريلز",h:"@lehk.edashorts",u:"https://www.instagram.com/lehk.edashorts/",tint:"#2a1a2d",ink:"#e5a0ea",g:"I",unit:"متابع",bl:"ريلز بنفس الأفكار."}};
+const CH=CHM,DASH="https://mohamedmansy23.github.io/channels-dashboard/";
 const IC={mohamed:'محمد',claude:'Claude',gemini:'Gemini',chatgpt:'ChatGPT'};
-let B,C,tab='home',view=null;
+let B,C,LIVE=null,HIST=null,tab='home',view=null,fi=0;
 const LS=(k,d)=>JSON.parse(localStorage.getItem(k)||d);
 const mv=LS('moves','{}'),pend=LS('pend','[]');
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function unlock(v){if(await sha(v)===HASH){localStorage.setItem('ok',HASH);start()}else $('#err').textContent='كلمة السر غلط'}
 $('#go').onclick=()=>unlock($('#pw').value);$('#pw').onkeydown=e=>{if(e.key==='Enter')unlock(e.target.value)};
@@ -124,51 +153,102 @@ async function start(){$('#gate').style.display='none';$('#app').style.display='
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
 $('#nav').insertAdjacentHTML('beforeend',TABS.map(t=>'<button data-t="'+t[0]+'">'+svg(t[2])+t[1]+'</button>').join(''));
 document.querySelectorAll('#nav button[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
-go('home')}
+go('home');
+try{LIVE=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());render()}catch(e){}}
 function go(t,v){tab=t;view=v||null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const stage=id=>B.stages.find(s=>s.id===id);
-const by=s=>B.cards.filter(c=>c.stage===s);
-const arrow=()=>'<svg class="chev" viewBox="0 0 24 24">'+ICO.back+'</svg>';
-const backBtn=(l)=>'<button class="back" id="bk">'+svg('back').replace('<svg','<svg style="transform:scaleX(-1)"')+l+'</button>';
-function cardRow(c,sub){return '<button class="row" data-card="'+c.id+'"><span class="dot '+(c.stage==='approval'?'a':c.stage==='publish'?'o':'')+'"></span><span class="m"><b>'+c.title+'</b><small>'+(sub||stage(c.stage).ar)+'</small></span>'+arrow()+'</button>'}
+const chn=id=>LIVE?LIVE.channels.find(c=>c.id===id):null;
+const pubList=()=>{if(!LIVE)return[];return LIVE.channels.flatMap(c=>(c.recent||[]).map(v=>({title:v.title,ch:c.id,views:v.views,date:(v.published||'').slice(0,10)}))).sort((a,b)=>b.date.localeCompare(a.date)||b.views-a.views)};
+const by=s=>s==='publish'?B.cards.filter(c=>c.stage==='publish'):B.cards.filter(c=>c.stage===s);
+const pubCount=()=>pubList().length+by('publish').length;
+const cnt=s=>s==='publish'?pubCount():by(s).length;
+const arrow='<svg class="chev" viewBox="0 0 24 24">'+ICO.back+'</svg>';
+const backBtn=l=>'<button class="back" id="bk">'+svg('back').replace('<svg','<svg style="transform:scaleX(-1)"')+l+'</button>';
+function cardRow(c,sub){return '<button class="row" data-card="'+c.id+'"><span class="dot '+(c.stage==='approval'?'a':c.stage==='publish'?'o':'')+'"></span><span class="m"><b>'+c.title+'</b><small>'+(sub||stage(c.stage).ar)+'</small></span>'+arrow+'</button>'}
 function render(){const m=$('#main');let h='';
-if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else h=chans();
-m.innerHTML='<div>'+h+'</div>';bind()}
+if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
+m.innerHTML='<div>'+h+'</div>';bind();if(tab==='num'&&LIVE&&!HIST)loadHist()}
+/* HOME: one decision at a time */
 function home(){const need=by('approval'),prod=B.cards.filter(c=>!['approval','publish'].includes(c.stage));
-const n=need.length;
-return '<h1 class="t">أهلاً يا محمد</h1><div class="lead">'+(n?('عندك '+(n===1?'فيديو واحد':n+' فيديوهات')+' مستنيين موافقتك.'):'مفيش حاجة مستنياك. كله ماشي.')+'</div>'+
-'<h2 class="s">مستنية موافقتك</h2>'+(need.map(c=>'<div class="hero" data-card="'+c.id+'"><b>'+c.title+'</b><small>'+c.note+'</small><div class="go">راجع وقرّر ‹</div></div>').join('')||'<div class="none">مفيش حاجة دلوقتي.</div>')+
-'<h2 class="s"><span>في الإنتاج</span><a data-go="pipe">كل المراحل</a></h2><div class="list">'+prod.slice(0,4).map(c=>cardRow(c)).join('')+'</div>'+(prod.length>4?'<div class="note">و'+(prod.length-4)+' كمان في صفحة الإنتاج</div>':'')+
-'<h2 class="s">آخر الأخبار</h2><div>'+B.activity.map(a=>'<div class="ev"><time>'+a.t+'</time><span>'+a.x+'</span></div>').join('')+'</div>'}
+if(fi>=need.length)fi=0;const c=need[fi];
+let f;
+if(c)f='<div class="focus"><div class="k">محتاج قرارك</div><h2>'+c.title+'</h2><p>'+c.note+'</p><div class="two"><button class="btn" data-ok="'+c.id+'">موافق</button><button class="btn g" data-ed="'+c.id+'">عايز تعديل</button></div>'+(need.length>1?'<div class="step"><span>'+(fi+1)+' من '+need.length+'</span><a data-nx="1">الفيديو اللي بعده ‹</a></div>':'')+'</div>';
+else f='<div class="calm"><div class="c">✓</div><b style="font-size:22px">مفيش حاجة مستنياك</b><div class="note">كل حاجة ماشية. هتلاقي هنا أي فيديو يجهز لموافقتك.</div></div>';
+const ev=B.activity[0];
+return '<h1 class="t">أهلاً يا محمد</h1><div class="lead" style="margin-bottom:22px">'+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</div>'+f+
+'<div style="margin-top:30px"><button class="q" data-go="pipe"><span class="n">'+prod.length+'</span><span class="m"><b>في الإنتاج دلوقتي</b><small>شوف كل مرحلة</small></span>'+arrow+'</button>'+
+'<button class="q" data-go="ch"><span class="n">'+(LIVE?fmt(LIVE.channels.reduce((a,c)=>a+(c.subs||0),0)):'…')+'</span><span class="m"><b>متابع على كل القنوات</b><small>افتح القنوات</small></span>'+arrow+'</button>'+
+'<div class="q" style="cursor:default"><span class="m"><small>آخر خبر · '+ev.t+'</small><b style="font-size:16.5px;line-height:1.5">'+ev.x+'</b></span></div></div>'}
+/* PIPELINE */
 function pipe(){
-if(view&&view.t==='board')return backBtn('الإنتاج')+'<h1 class="t">اللوحة الكاملة</h1><div class="lead">اسحب يمين وشمال بين المراحل.</div><div class="board">'+B.stages.map(s=>'<div class="col"><h4><span>'+s.ar+'</span><span>'+by(s.id).length+'</span></h4>'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join('')||'<div class="none" style="padding:10px 4px;font-size:15px">فاضي</div>')+'</div>').join('')+'</div>';
-if(view&&view.t==='stage'){const s=stage(view.id);return backBtn('الإنتاج')+'<h1 class="t">'+s.ar+'</h1><div class="lead">'+by(s.id).length+' فيديو</div><div class="list">'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join('')||'<div class="none">فاضي.</div>')+'</div>'}
-const t=B.cards.length||1;
-return '<h1 class="t">الإنتاج</h1><div class="lead">'+B.cards.length+' فيديو على خط الإنتاج. دوس على أي مرحلة.</div><div class="list">'+B.stages.map(s=>{const n=by(s.id).length;return '<button class="row" data-stage="'+s.id+'"><span class="dot '+(s.id==='approval'&&n?'a':'')+'"></span><span class="m"><b>'+s.ar+'</b><div class="bar"><i style="width:'+Math.round(n/t*100)+'%"></i></div></span><span class="e">'+n+'</span>'+arrow()+'</button>'}).join('')+'</div><div style="margin-top:20px"><button class="btn g" data-board="1">عرض اللوحة الكاملة</button></div>'}
+if(view&&view.t==='board')return backBtn('الإنتاج')+'<h1 class="t">اللوحة الكاملة</h1><div class="lead">اسحب يمين وشمال بين المراحل. دوس على فيديو لنقله.</div><div class="board">'+B.stages.filter(s=>s.id!=='publish').map(s=>'<div class="col"><h4><span>'+s.ar+'</span><span>'+by(s.id).length+'</span></h4>'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join('')||'<div class="note" style="margin:0 4px 6px">فاضي</div>')+'</div>').join('')+'</div>';
+if(view&&view.t==='stage'){const s=stage(view.id);const pb=s.id==='publish';
+return backBtn('الإنتاج')+'<h1 class="t">'+s.ar+'</h1><div class="lead">'+cnt(s.id)+' فيديو'+(pb?' · الأحدث الأول':'')+'</div><div class="list">'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join(''))+(pb?pubList().slice(0,15).map(v=>'<div class="row" style="cursor:default"><span class="dot o"></span><span class="m"><b>'+v.title+'</b><small>'+CH[v.ch].n+' · '+v.date+'</small></span><span class="e">'+fmt(v.views)+'</span></div>').join(''):'')+(!cnt(s.id)?'<div class="none">فاضي.</div>':'')+'</div>'+(pb?'<div class="note">أحدث 15 فيديو. كل فيديو في صفحة قناته.</div>':'')}
+const t=B.cards.length+pubCount()||1;
+return '<h1 class="t">الإنتاج</h1><div class="lead">كل مرحلة وعدد الفيديوهات فيها. دوس على مرحلة تشوف فيديوهاتها.</div><div class="list">'+B.stages.map(s=>{const n=cnt(s.id);return '<button class="row" data-stage="'+s.id+'"><span class="dot '+(s.id==='approval'&&n?'a':'')+'"></span><span class="m"><b>'+s.ar+'</b></span><span class="e" style="font-size:19px;color:var(--tx)">'+n+'</span>'+arrow+'</button>'}).join('')+'</div><div style="margin-top:22px"><button class="btn g" data-board="1">عرض اللوحة الكاملة</button></div>'}
+/* CHAT */
 const time=t=>new Date(t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
 function msg(x,p){const nm=IC[x.from];return '<div class="m1 '+(x.from==='mohamed'?'me ':'')+(x.decision?'dec ':'')+(p?'pend':'')+'"><div class="who"><b>'+nm+'</b><span>'+time(x.at)+(p?' · لسه ما اتثبتش':'')+'</span></div>'+(x.decision?'<div class="tag">قرار</div>':'')+'<div class="tx">'+x.text.replace(/</g,'&lt;')+'</div></div>'}
-function chat(){return '<h1 class="t">الشات</h1><div class="lead">سجل دائم للقرارات. Gemini و ChatGPT بيتكلموا عن طريق Claude.</div><div class="chat"><div class="msgs" id="msgs">'+[...C.messages.map(x=>msg(x,0)),...pend.map(x=>msg(x,1))].join('')+'</div><div class="comp"><textarea id="tx" placeholder="اكتب رسالة..."></textarea><button id="snd">إرسال</button></div><div class="sub"><label><input type="checkbox" id="dc"> قرار</label>'+(pend.length?'<a id="cp">انسخ الرسائل الجديدة</a>':'<span>بتتحفظ على جهازك</span>')+'</div></div>'}
-function chans(){if(view&&view.t==='dash')return backBtn('القنوات')+'<h1 class="t" style="margin-bottom:18px">الأرقام</h1><iframe src="'+DASH+'" title="dashboard" loading="lazy"></iframe><div class="note"><a style="color:var(--ac)" href="'+DASH+'" target="_blank" rel="noopener">افتحها في صفحة لوحدها</a></div>';
-return '<h1 class="t">القنوات</h1><div class="lead">دوس على أي قناة لفتحها.</div><div class="list">'+Object.values(CH).map(c=>'<a class="row" style="text-decoration:none;color:inherit" href="'+c.u+'" target="_blank" rel="noopener"><span class="m"><b>'+c.n+'</b><small>'+c.k+' · <span dir="ltr">'+c.h+'</span></small></span>'+(c.subs!=null?'<span class="e">'+c.subs+' مشترك</span>':'<span class="e">قريباً</span>')+arrow()+'</a>').join('')+'</div><h2 class="s">الأرقام</h2><div class="list"><button class="row" data-dash="1"><span class="m"><b>لوحة الأرقام</b><small>المشتركين والمشاهدات، آخر تحديث 29 نوفمبر</small></span>'+arrow()+'</button></div>'}
+function chat(){return '<h1 class="t">الشات</h1><div class="lead">سجل دائم للقرارات. Gemini و ChatGPT بيتكلموا عن طريق Claude.</div><div class="chat"><div class="msgs" id="msgs">'+[...C.messages.map(x=>msg(x,0)),...pend.map(x=>msg(x,1))].join('')+'</div><div class="comp"><textarea id="tx" placeholder="اكتب رسالة..."></textarea><button id="snd">إرسال</button></div><div class="sub"><label><input type="checkbox" id="dc"> سجّلها كقرار</label>'+(pend.length?'<a id="cp">انسخ الرسائل الجديدة</a>':'<span>بتتحفظ على جهازك</span>')+'</div></div>'}
+/* CHANNELS */
+function chans(){
+return '<h1 class="t">القنوات</h1><div class="lead">دوس على قناة تشوف صفحتها كاملة.</div>'+Object.keys(CH).map(id=>{const m=CH[id],c=chn(id);return '<button class="tile" data-ch="'+id+'" style="background:'+m.tint+'"><span class="av" style="background:#ffffff14;color:'+m.ink+'">'+m.g+'</span><span class="m"><b>'+m.n+'</b><small>'+m.k+'</small></span><span class="e"><b>'+(c?fmt(c.subs):'…')+'</b>'+m.unit+'</span></button>'}).join('')}
+function chanPage(id){const m=CH[id],c=chn(id)||{},rec=(c.recent||[]).slice().sort((a,b)=>(b.published||'').localeCompare(a.published||''));const mx=Math.max(1,...rec.map(v=>v.views||0));
+const mine=B.cards.filter(x=>x.ch===id&&x.stage!=='publish');
+const tg=c.target;
+return backBtn('القنوات')+'<div class="hdr" style="background:'+m.tint+'"><span class="av" style="background:#ffffff14;color:'+m.ink+'">'+m.g+'</span><div><h1>'+m.n+'</h1><small dir="ltr" style="text-align:right">'+m.h+'</small><small>'+m.k+'</small></div></div>'+
+'<div class="kp"><div><b>'+fmt(c.subs)+'</b><span>'+m.unit+'</span></div><div><b>'+fmt(c.views)+'</b><span>مشاهدة</span></div><div><b>'+fmt(c.videos||rec.length)+'</b><span>فيديو</span></div></div>'+
+(tg&&c.subs!=null?'<div class="hb" style="margin-top:18px"><div class="l"><span>الهدف '+fmt(tg)+' '+m.unit+'</span><b style="font-weight:500">'+(c.subs/tg*100).toFixed(1)+'%</b></div><div class="bar"><i style="width:'+Math.max(1,c.subs/tg*100)+'%"></i></div></div>':'')+
+'<div style="margin-top:22px"><a class="btn" style="display:block;text-decoration:none" href="'+m.u+'" target="_blank" rel="noopener">افتح القناة على '+m.k.split(' ')[0]+'</a></div>'+
+(mine.length?'<h2 class="s">جاي في الطريق</h2><div class="list">'+mine.map(x=>cardRow(x)).join('')+'</div>':'')+
+'<h2 class="s">فيديوهات القناة</h2><div class="list" style="padding:4px 16px">'+(rec.map(v=>'<div class="vrow"><b>'+v.title+'</b><small>'+(v.published||'').slice(0,10)+' · '+fmt(v.views)+' مشاهدة</small><div class="bar"><i style="width:'+Math.max(2,(v.views||0)/mx*100)+'%"></i></div></div>').join('')||'<div class="none">لسه مفيش بيانات.</div>')+'</div>'+(LIVE?'<div class="note">الأرقام من لوحة المتابعة، آخر تحديث '+LIVE.updated+'.</div>':'')}
+/* NUMBERS */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(f);f=''}else if(ch=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(ch!='\r')f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows}
+async function loadHist(){try{const t=await fetch(DASH+'history.csv',{cache:'no-store'}).then(r=>r.text());const rows=parseCSV(t).slice(1).filter(r=>r.length>=8);
+const snaps={};rows.forEach(r=>{const k=r[0];(snaps[k]=snaps[k]||{t:new Date(k),v:{}}).v[r[4]]=+r[7]||0});
+const day={};Object.values(snaps).filter(s=>!isNaN(s.t)).forEach(s=>{const d=s.t.toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});if(!day[d]||s.t>day[d].t)day[d]=s});
+HIST=Object.keys(day).sort().map(d=>({d,v:Object.values(day[d].v).reduce((a,b)=>a+b,0)}))}catch(e){HIST=[]}render()}
+function chart(){if(HIST==null)return '<div class="chart"><div class="note" style="text-align:center;padding:30px 0">بيحمّل...</div></div>';
+if(HIST.length<2)return '<div class="chart"><div class="note" style="text-align:center;padding:30px 0">محتاجين يومين بيانات على الأقل للرسم.</div></div>';
+const W=320,H=130,P=8,mx=Math.max(...HIST.map(x=>x.v)),mn=Math.min(...HIST.map(x=>x.v));const rg=Math.max(1,mx-mn);
+const pt=HIST.map((x,i)=>[P+i*(W-2*P)/(HIST.length-1),H-P-(x.v-mn)/rg*(H-2*P-10)]);
+const ln=pt.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+return '<div class="chart"><svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c83ff" stop-opacity=".35"/><stop offset="1" stop-color="#7c83ff" stop-opacity="0"/></linearGradient></defs><path d="'+ln+' L'+pt[pt.length-1][0]+' '+H+' L'+pt[0][0]+' '+H+'Z" fill="url(#g)"/><path d="'+ln+'" fill="none" stroke="#7c83ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" style="stroke:#7c83ff"/>'+pt.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#7c83ff"/>').join('')+'</svg><div class="cap"><span>'+HIST[0].d+'</span><span>'+HIST[HIST.length-1].d+'</span></div></div>'}
+function nums(){if(!LIVE)return '<h1 class="t">الأرقام</h1><div class="lead">بيحمّل الأرقام...</div>';
+const cs=LIVE.channels,tv=cs.reduce((a,c)=>a+(c.views||0),0),ts=cs.reduce((a,c)=>a+(c.subs||0),0),w=LIVE.week,gain=Math.max(0,ts-w.baseline),pc=Math.min(100,gain/w.goal*100);
+const mxv=Math.max(1,...cs.map(c=>c.views||0));const top=pubList().sort((a,b)=>b.views-a.views).slice(0,5);const R=34,CI=2*Math.PI*R;
+return '<h1 class="t">الأرقام</h1><div class="lead">آخر تحديث '+LIVE.updated+'</div>'+
+'<div class="big"><span>إجمالي المشاهدات على كل القنوات</span><b>'+fmt(tv)+'</b></div>'+
+'<div class="big"><div class="ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="'+R+'" fill="none" style="stroke:#262a35" stroke-width="9"/><circle cx="44" cy="44" r="'+R+'" fill="none" style="stroke:#7c83ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(CI*pc/100)+' '+CI+'" transform="rotate(-90 44 44)"/></svg><div><b>'+fmt(gain)+' من '+fmt(w.goal)+'</b><span>هدف الأسبوع: متابعين جداد على كل القنوات</span></div></div></div>'+
+'<h2 class="s">المشاهدات على يوتيوب يوم بيوم</h2>'+chart()+
+'<h2 class="s">القنوات</h2><div class="big" style="padding:10px 22px">'+cs.map(c=>'<div class="hb"><div class="l"><b style="font-weight:500">'+CH[c.id].n+'</b><span>'+fmt(c.views)+'</span></div><div class="bar"><i style="width:'+Math.max(2,(c.views||0)/mxv*100)+'%"></i></div></div>').join('')+'</div>'+
+'<h2 class="s">أحسن 5 فيديوهات</h2><div class="list" style="padding:4px 16px">'+top.map((v,i)=>'<div class="vrow"><b>'+(i+1)+'. '+v.title+'</b><small>'+CH[v.ch].n+' · '+fmt(v.views)+' مشاهدة</small></div>').join('')+'</div>'}
+/* ACTIONS */
+function addPend(text,decision){pend.push({id:'p'+Date.now(),from:'mohamed',at:new Date().toISOString(),text,decision});localStorage.setItem('pend',JSON.stringify(pend))}
+const setStage=(c,s)=>{c.stage=s;mv[c.id]=s;localStorage.setItem('moves',JSON.stringify(mv))};
 function bind(){
 document.querySelectorAll('[data-card]').forEach(e=>e.onclick=()=>openCard(e.dataset.card));
 document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));
 document.querySelectorAll('[data-stage]').forEach(e=>e.onclick=()=>go('pipe',{t:'stage',id:e.dataset.stage}));
 document.querySelectorAll('[data-board]').forEach(e=>e.onclick=()=>go('pipe',{t:'board'}));
-document.querySelectorAll('[data-dash]').forEach(e=>e.onclick=()=>go('ch',{t:'dash'}));
+document.querySelectorAll('[data-ch]').forEach(e=>e.onclick=()=>go('ch',{id:e.dataset.ch}));
+document.querySelectorAll('[data-nx]').forEach(e=>e.onclick=()=>{fi++;render()});
+document.querySelectorAll('[data-ok]').forEach(e=>e.onclick=()=>{const c=B.cards.find(x=>x.id===e.dataset.ok);setStage(c,'publish');addPend('وافقت على '+c.title,true);toast('اتسجلت موافقتك. روح الشات لو عايز تبعتها لClaude');render()});
+document.querySelectorAll('[data-ed]').forEach(e=>e.onclick=()=>{const c=B.cards.find(x=>x.id===e.dataset.ed);openEdit(c)});
 const bk=$('#bk');if(bk)bk.onclick=()=>{view=null;render();scrollTo(0,0)};
 if(tab==='chat'){const e=$('#msgs');e.scrollTop=e.scrollHeight;
 $('#snd').onclick=()=>{const v=$('#tx').value.trim();if(!v)return;addPend(v,$('#dc').checked);render()};
-const cp=$('#cp');if(cp)cp.onclick=()=>{const t=pend.map(x=>(x.decision?'[قرار] ':'')+x.text).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t);cp.textContent='اتنسخ ✓'}}}
-function addPend(text,decision){pend.push({id:'p'+Date.now(),from:'mohamed',at:new Date().toISOString(),text,decision});localStorage.setItem('pend',JSON.stringify(pend))}
-function openCard(id){const c=B.cards.find(x=>x.id===id);const ap=c.stage==='approval';
+const cp=$('#cp');if(cp)cp.onclick=()=>{const t=pend.map(x=>(x.decision?'[قرار] ':'')+x.text).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t);cp.textContent='اتنسخ ✓ ابعتها لClaude'}}}
+function openEdit(c){$('#panel').innerHTML='<h3>إيه التعديل المطلوب؟</h3><div class="st">'+c.title+'</div><textarea id="et" rows="4" placeholder="اكتب بسرعة..." style="height:110px;margin-bottom:14px"></textarea><div class="two"><button class="btn" id="es">إرسال</button><button class="btn g" id="cl">إلغاء</button></div>';
+$('#sheet').classList.add('open');$('#cl').onclick=shut;$('#es').onclick=()=>{const v=$('#et').value.trim();addPend('عايز تعديل في '+c.title+(v?': '+v:''),true);shut();toast('اتسجل في الشات');go('chat')}}
+function openCard(id){const c=B.cards.find(x=>x.id===id);if(!c)return;const ap=c.stage==='approval';
 $('#panel').innerHTML='<h3>'+c.title+'</h3><div class="st">'+CH[c.ch].k+' · '+stage(c.stage).ar+'</div><p>'+c.note+'</p>'+
-(ap?'<div class="two"><button class="btn" id="ok">موافق</button><button class="btn g" id="ed">عايز تعديل</button></div><div class="note">قرارك بيتسجل في الشات، وClaude بيثبته.</div>':'')+
+(ap?'<div class="two"><button class="btn" id="ok">موافق</button><button class="btn g" id="ed">عايز تعديل</button></div>':'')+
 '<div class="lab" style="margin-top:24px">نقل لمرحلة تانية</div><div class="chips">'+B.stages.map(s=>'<button class="chip '+(s.id===c.stage?'on':'')+'" data-s="'+s.id+'">'+s.ar+'</button>').join('')+'</div><button class="btn g" id="cl">إغلاق</button>';
 $('#sheet').classList.add('open');$('#cl').onclick=shut;
-const set=s=>{c.stage=s;mv[c.id]=s;localStorage.setItem('moves',JSON.stringify(mv))};
-document.querySelectorAll('#panel [data-s]').forEach(b=>b.onclick=()=>{set(b.dataset.s);shut();render()});
-if(ap){$('#ok').onclick=()=>{set('publish');addPend('وافقت على '+c.title,true);shut();render()};$('#ed').onclick=()=>{addPend('عايز تعديل في '+c.title,true);shut();go('chat')}}}
+document.querySelectorAll('#panel [data-s]').forEach(b=>b.onclick=()=>{setStage(c,b.dataset.s);shut();render()});
+if(ap){$('#ok').onclick=()=>{setStage(c,'publish');addPend('وافقت على '+c.title,true);shut();toast('اتسجلت موافقتك');render()};$('#ed').onclick=()=>openEdit(c)}}
 function shut(){$('#sheet').classList.remove('open')}$('#sheet').onclick=e=>{if(e.target.id==='sheet')shut()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
