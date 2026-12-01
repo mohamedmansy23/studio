@@ -134,10 +134,10 @@ const ICO={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-
 const svg=n=>'<svg viewBox="0 0 24 24">'+ICO[n]+'</svg>';
 ICO.num='<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>';
 const TABS=[['home','الرئيسية','home'],['pipe','الإنتاج','pipe'],['chat','الشات','chat'],['ch','القنوات','ch'],['num','الأرقام','num']];
-const CHM={"yt-ar":{n:"السر ورا الشيء",k:"يوتيوب · عربي",h:"@LehKedaShorts",u:"https://www.youtube.com/@LehKedaShorts",tint:"#2b1a1f",ink:"#ff9a9a",g:"ع",unit:"مشترك",bl:"شورتس بالعربي: ليه الحاجات بتشتغل كده."},
-"yt-en":{n:"Why It Works",k:"يوتيوب · إنجليزي",h:"@SimplyEngineeredHQ",u:"https://www.youtube.com/@SimplyEngineeredHQ",tint:"#16212e",ink:"#85c8ff",g:"W",unit:"مشترك",bl:"شورتس بالإنجليزي، نفس الفكرة."},
-"tt":{n:"تيك توك",k:"تيك توك · عربي",h:"@lehkedashorts",u:"https://www.tiktok.com/@lehkedashorts",tint:"#13262a",ink:"#6ce6d6",g:"T",unit:"متابع",bl:"نفس المحتوى بعد يوتيوب."},
-"ig":{n:"إنستجرام",k:"إنستجرام · ريلز",h:"@lehk.edashorts",u:"https://www.instagram.com/lehk.edashorts/",tint:"#2a1a2d",ink:"#e5a0ea",g:"I",unit:"متابع",bl:"ريلز بنفس الأفكار."}};
+const CHM={"yt-ar":{n:"ليه كده؟",lab:"ليه كده؟ · يوتيوب",k:"يوتيوب · عربي",h:"@LehKedaShorts",u:"https://www.youtube.com/@LehKedaShorts",tint:"#2b1a1f",ink:"#ff9a9a",g:"ع",unit:"مشترك",bl:"شورتس بالعربي: ليه الحاجات بتشتغل كده."},
+"yt-en":{n:"Wait, Why?",lab:"Wait, Why? · يوتيوب",k:"يوتيوب · إنجليزي",h:"@SimplyEngineeredHQ",u:"https://www.youtube.com/@SimplyEngineeredHQ",tint:"#16212e",ink:"#85c8ff",g:"W",unit:"مشترك",bl:"شورتس بالإنجليزي، نفس الفكرة."},
+"tt":{n:"ليه كده؟",lab:"ليه كده؟ · تيك توك",k:"تيك توك · عربي",h:"@lehkedashorts",u:"https://www.tiktok.com/@lehkedashorts",tint:"#13262a",ink:"#6ce6d6",g:"T",unit:"متابع",bl:"نفس المحتوى بعد يوتيوب."},
+"ig":{n:"ليه كده؟",lab:"ليه كده؟ · إنستجرام",k:"إنستجرام · ريلز",h:"@lehk.edashorts",u:"https://www.instagram.com/lehk.edashorts/",tint:"#2a1a2d",ink:"#e5a0ea",g:"I",unit:"متابع",bl:"ريلز بنفس الأفكار."}};
 const CH=CHM,DASH="https://mohamedmansy23.github.io/channels-dashboard/";
 const IC={mohamed:'محمد',claude:'Claude',gemini:'Gemini',chatgpt:'ChatGPT'};
 let B,C,LIVE=null,HIST=null,tab='home',view=null,fi=0;
@@ -184,7 +184,7 @@ return '<h1 class="t">أهلاً يا محمد</h1><div class="lead" style="marg
 function pipe(){
 if(view&&view.t==='board')return backBtn('الإنتاج')+'<h1 class="t">اللوحة الكاملة</h1><div class="lead">اسحب يمين وشمال بين المراحل. دوس على فيديو لنقله.</div><div class="board">'+B.stages.filter(s=>s.id!=='publish').map(s=>'<div class="col"><h4><span>'+s.ar+'</span><span>'+by(s.id).length+'</span></h4>'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join('')||'<div class="note" style="margin:0 4px 6px">فاضي</div>')+'</div>').join('')+'</div>';
 if(view&&view.t==='stage'){const s=stage(view.id);const pb=s.id==='publish';
-return backBtn('الإنتاج')+'<h1 class="t">'+s.ar+'</h1><div class="lead">'+cnt(s.id)+' فيديو'+(pb?' · الأحدث الأول':'')+'</div><div class="list">'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join(''))+(pb?pubList().slice(0,15).map(v=>'<div class="row" style="cursor:default"><span class="dot o"></span><span class="m"><b>'+v.title+'</b><small>'+CH[v.ch].n+' · '+v.date+'</small></span><span class="e">'+fmt(v.views)+'</span></div>').join(''):'')+(!cnt(s.id)?'<div class="none">فاضي.</div>':'')+'</div>'+(pb?'<div class="note">أحدث 15 فيديو. كل فيديو في صفحة قناته.</div>':'')}
+return backBtn('الإنتاج')+'<h1 class="t">'+s.ar+'</h1><div class="lead">'+cnt(s.id)+' فيديو'+(pb?' · الأحدث الأول':'')+'</div><div class="list">'+(by(s.id).map(c=>cardRow(c,CH[c.ch].k)).join(''))+(pb?pubList().slice(0,15).map(v=>'<div class="row" style="cursor:default"><span class="dot o"></span><span class="m"><b>'+v.title+'</b><small>'+CH[v.ch].lab+' · '+v.date+'</small></span><span class="e">'+fmt(v.views)+'</span></div>').join(''):'')+(!cnt(s.id)?'<div class="none">فاضي.</div>':'')+'</div>'+(pb?'<div class="note">أحدث 15 فيديو. كل فيديو في صفحة قناته.</div>':'')}
 const t=B.cards.length+pubCount()||1;
 return '<h1 class="t">الإنتاج</h1><div class="lead">كل مرحلة وعدد الفيديوهات فيها. دوس على مرحلة تشوف فيديوهاتها.</div><div class="list">'+B.stages.map(s=>{const n=cnt(s.id);return '<button class="row" data-stage="'+s.id+'"><span class="dot '+(s.id==='approval'&&n?'a':'')+'"></span><span class="m"><b>'+s.ar+'</b></span><span class="e" style="font-size:19px;color:var(--tx)">'+n+'</span>'+arrow+'</button>'}).join('')+'</div><div style="margin-top:22px"><button class="btn g" data-board="1">عرض اللوحة الكاملة</button></div>'}
 /* CHAT */
@@ -222,8 +222,8 @@ return '<h1 class="t">الأرقام</h1><div class="lead">آخر تحديث '+L
 '<div class="big"><span>إجمالي المشاهدات على كل القنوات</span><b>'+fmt(tv)+'</b></div>'+
 '<div class="big"><div class="ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="'+R+'" fill="none" style="stroke:#262a35" stroke-width="9"/><circle cx="44" cy="44" r="'+R+'" fill="none" style="stroke:#7c83ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(CI*pc/100)+' '+CI+'" transform="rotate(-90 44 44)"/></svg><div><b>'+fmt(gain)+' من '+fmt(w.goal)+'</b><span>هدف الأسبوع: متابعين جداد على كل القنوات</span></div></div></div>'+
 '<h2 class="s">المشاهدات على يوتيوب يوم بيوم</h2>'+chart()+
-'<h2 class="s">القنوات</h2><div class="big" style="padding:10px 22px">'+cs.map(c=>'<div class="hb"><div class="l"><b style="font-weight:500">'+CH[c.id].n+'</b><span>'+fmt(c.views)+'</span></div><div class="bar"><i style="width:'+Math.max(2,(c.views||0)/mxv*100)+'%"></i></div></div>').join('')+'</div>'+
-'<h2 class="s">أحسن 5 فيديوهات</h2><div class="list" style="padding:4px 16px">'+top.map((v,i)=>'<div class="vrow"><b>'+(i+1)+'. '+v.title+'</b><small>'+CH[v.ch].n+' · '+fmt(v.views)+' مشاهدة</small></div>').join('')+'</div>'}
+'<h2 class="s">القنوات</h2><div class="big" style="padding:10px 22px">'+cs.map(c=>'<div class="hb"><div class="l"><b style="font-weight:500">'+CH[c.id].lab+'</b><span>'+fmt(c.views)+'</span></div><div class="bar"><i style="width:'+Math.max(2,(c.views||0)/mxv*100)+'%"></i></div></div>').join('')+'</div>'+
+'<h2 class="s">أحسن 5 فيديوهات</h2><div class="list" style="padding:4px 16px">'+top.map((v,i)=>'<div class="vrow"><b>'+(i+1)+'. '+v.title+'</b><small>'+CH[v.ch].lab+' · '+fmt(v.views)+' مشاهدة</small></div>').join('')+'</div>'}
 /* ACTIONS */
 function addPend(text,decision){pend.push({id:'p'+Date.now(),from:'mohamed',at:new Date().toISOString(),text,decision});localStorage.setItem('pend',JSON.stringify(pend))}
 const setStage=(c,s)=>{c.stage=s;mv[c.id]=s;localStorage.setItem('moves',JSON.stringify(mv))};
