@@ -356,7 +356,7 @@ function chat(){return '<h1 class="t">'+L('الشات','Chat')+'</h1><div class=
 
 /* RUNBOOK */
 let RB=null;
-const RBK=[['resume','طريقة الاستئناف','How to resume'],['state','الحالة الحالية','Current state'],['rules','القواعد الثابتة','Standing rules'],['process','خطوات صناعة الفيديو','Video steps'],['targets','الأهداف','Targets'],['roster','الفريق: مين مسؤول عن إيه','Roster'],['log','سجل الخطوات','Step log'],['changelog','سجل التعديلات','Changelog']];
+const RBK=[['resume','طريقة الاستئناف','How to resume'],['state','الحالة الحالية','Current state'],['rules','القواعد الثابتة','Standing rules'],['process','خطوات صناعة الفيديو','Video steps'],['targets','الأهداف','Targets'],['sop','إجراءات الشركة','Company procedures'],['lessons','دروس المنصات','Platform lessons'],['roster','الفريق: مين مسؤول عن إيه','Roster'],['log','سجل الخطوات','Step log'],['changelog','سجل التعديلات','Changelog']];
 const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function loadRb(){try{const r=await sb('GET','cards?id=like.__rb_*&select=id,data');RB={};(r||[]).forEach(x=>{RB[x.id.slice(5)]=x.data})}catch(e){RB={}}if(tab==='rb')render()}
 function runbook(){if(!RB){loadRb();return backBtn(L('الرئيسية','Home')).replace('id="bk"','data-go="home"')+'<h1 class="t">'+L('الدليل والحالة','Runbook and state')+'</h1><div class="lead">…</div>'}
