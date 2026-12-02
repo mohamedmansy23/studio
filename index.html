@@ -198,7 +198,7 @@ const _rows=await sb('GET','cards?id=in.(__board,__chat)&select=id,data');B=_row
 try{await syncDown(true)}catch(e){if(String(e.message).includes('session')||String(e.message).includes('db 401')){localStorage.removeItem('ses');SES=null;$('#app').style.display='none';$('#gate').style.display='flex';return}}
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
 go('home');loadLab();setInterval(()=>{if(!document.hidden)refreshAll()},25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});window.addEventListener('online',()=>refreshAll());
-try{LIVE=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());render()}catch(e){}}
+try{LIVE=await fetchLive();render()}catch(e){}}
 function go(t,v){tab=t;view=v||null;if(t==='rb')RB=null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const stage=id=>B.stages.find(s=>s.id===id)||{ar:'',en:''},sn=s=>L(s.ar,s.en);
@@ -415,7 +415,9 @@ return '<h1 class="t">'+L('الأرقام','Numbers')+'</h1><div class="lead">'+
 function addPend(text,decision){const x={id:'p'+Date.now(),from:'mohamed',at:new Date().toISOString(),text,decision};pend.push(x);localStorage.setItem('pend',JSON.stringify(pend));sb('POST','messages',{card_id:x.id,role:decision?'mohamed_dec':'mohamed',body:text},{Prefer:'return=minimal'}).catch(()=>{})}
 function pushState(){localStorage.setItem('pick',JSON.stringify(pick));up('cards',[{id:'__state',data:{moves:mv,pick:pick},updated_at:new Date().toISOString()}])}
 let _sig='',_busy=false;
-async function fetchLive(){const d=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());return d}
+const PLA={YouTube:'يوتيوب',TikTok:'تيك توك',Instagram:'إنستجرام'};
+function addFeedChannels(d){(d.channels||[]).forEach(c=>{if(CH[c.id])return;const pa=PLA[c.platform]||c.platform,fl=c.platform==='YouTube',nm=c.name_ar||c.name_en||c.id,ne=c.name_en||nm;CH[c.id]={n:nm,ne:ne,k:pa,ke:c.platform,lab:nm+' · '+pa,labe:ne+' · '+c.platform,h:c.handle||'',u:c.url||'#',tint:'#1d2236',lt:'#eceffa',ink:'#aab4ff',li:'#4a56c9',g:(nm||'?')[0],ge:(ne||'?')[0],unit:fl?'مشترك':'متابع',unite:fl?'subscribers':'followers',plat:pa,plate:c.platform}})}
+async function fetchLive(){const d=await fetch(DASH+'data.json',{cache:'no-store'}).then(r=>r.json());addFeedChannels(d);return d}
 async function refreshAll(){if(_busy)return;_busy=true;try{
 await syncDown();
 const rows=await sb('GET','cards?id=in.(__board,__chat,__checks,__reviews)&select=id,data');
