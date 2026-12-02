@@ -163,7 +163,7 @@ const ICO={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-
 const svg=n=>'<svg viewBox="0 0 24 24">'+ICO[n]+'</svg>';
 let lang=localStorage.getItem('lang')||'ar',theme=localStorage.getItem('th')||'dark';
 const L=(a,e)=>lang==='en'?e:a;
-const TABS=[['home','الرئيسية','Home','home'],['pipe','الإنتاج','Production','pipe'],['chat','الشات','Chat','chat'],['room','الفريق','Team','room'],['ch','القنوات','Channels','ch'],['num','الأرقام','Numbers','num']];
+const TABS=[['home','الرئيسية','Home','home'],['pipe','الإنتاج','Production','pipe'],['chat','الشات','Chat','chat'],['desk','المكتب','Desks','room'],['room','الفريق','Team','room'],['ch','القنوات','Channels','ch'],['num','الأرقام','Numbers','num']];
 const CHM={
 "yt-ar":{n:"حكاية ما اتحكتش",ne:"حكاية ما اتحكتش",k:"يوتيوب · عربي",ke:"YouTube · Arabic",lab:"حكاية ما اتحكتش · يوتيوب عربي",labe:"حكاية ما اتحكتش · YouTube Arabic",h:"@HekayaMaAtHakatsh",u:"https://www.youtube.com/@HekayaMaAtHakatsh",art:"ar",ban:"bar",plan:1,tint:"#2b1a1f",lt:"#fdeaee",ink:"#ff9a9a",li:"#c0394d",g:"ع",ge:"A",unit:"مشترك",unite:"subscribers",plat:"يوتيوب",plate:"YouTube"},
 "yt-en":{n:"Unfinished Stories",ne:"Unfinished Stories",k:"يوتيوب · إنجليزي",ke:"YouTube · English",lab:"Unfinished Stories · يوتيوب إنجليزي",labe:"Unfinished Stories · YouTube English",h:"@UnfinishedStoriesHQ",u:"https://www.youtube.com/@UnfinishedStoriesHQ",art:"ar",ban:"ben",plan:1,tint:"#16212e",lt:"#e6f2fd",ink:"#85c8ff",li:"#1f78c4",g:"W",ge:"W",unit:"مشترك",unite:"subscribers",plat:"يوتيوب",plate:"YouTube"},
@@ -199,7 +199,7 @@ try{await syncDown(true)}catch(e){if(String(e.message).includes('session')||Stri
 B.cards.forEach(c=>{if(mv[c.id])c.stage=mv[c.id]});
 go('home');loadLab();setInterval(()=>{if(!document.hidden)refreshAll()},25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});window.addEventListener('online',()=>refreshAll());
 try{LIVE=await fetchLive();render()}catch(e){}}
-function go(t,v){tab=t;view=v||null;if(t==='rb')RB=null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
+function go(t,v){tab=t;view=v||null;if(t==='rb')RB=null;if(t==='desk')ED=null;document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const stage=id=>B.stages.find(s=>s.id===id)||{ar:'',en:''},sn=s=>L(s.ar,s.en);
 const ti=c=>L(c.title,c.title_en||c.title),no=c=>L(c.note,c.note_en||c.note);
@@ -213,7 +213,7 @@ const backBtn=l=>'<button class="back" id="bk">'+svg('back')+l+'</button>';
 const topbar=()=>'<div class="tb"><button data-lang="1">'+(lang==='ar'?'English':'العربية')+'</button><button data-th="1" aria-label="theme">'+svg(theme==='dark'?'sun':'moon')+'</button><button data-lo="1">'+L('خروج','Log out')+'</button></div>';
 function cardRow(c,sub){return '<button class="row" data-card="'+c.id+'"><span class="dot '+(c.stage==='approval'?'a':c.stage==='publish'?'o':'')+'"></span><span class="m"><b>'+ti(c)+'</b><small>'+(sub||sn(stage(c.stage)))+'</small></span>'+arrow+'</button>'}
 function render(){shell();const m=$('#main');let h='';
-if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='lab')h=lab();else if(tab==='room')h=room();else if(tab==='rb')h=runbook();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
+if(tab==='home')h=home();else if(tab==='pipe')h=pipe();else if(tab==='chat')h=chat();else if(tab==='lab')h=lab();else if(tab==='room')h=room();else if(tab==='rb')h=runbook();else if(tab==='desk')h=deskPage();else if(tab==='ch')h=view&&view.id?chanPage(view.id):chans();else h=nums();
 m.innerHTML='<div>'+topbar()+h+'</div>';bind();if((tab==='num'||(tab==='pipe'&&view&&(view.t==='pubs'||view.t==='pv')))&&LIVE&&!HIST)loadHist()}
 /* HOME */
 function home(){const need=by('approval'),prod=B.cards.filter(c=>live(c)&&!['approval','publish'].includes(c.stage));
@@ -356,7 +356,7 @@ function chat(){return '<h1 class="t">'+L('الشات','Chat')+'</h1><div class=
 
 /* RUNBOOK */
 let RB=null;
-const RBK=[['steps','الخطوات والحالة','Runbook / Steps'],['resume','طريقة الاستئناف','How to resume'],['state','الحالة الحالية','Current state'],['rules','القواعد الثابتة','Standing rules'],['process','خطوات صناعة الفيديو','Video steps'],['targets','الأهداف','Targets'],['sop','إجراءات الشركة','Company procedures'],['lessons','دروس المنصات','Platform lessons'],['topics','المواضيع المستخدمة','Used topics'],['roster','الفريق: مين مسؤول عن إيه','Roster'],['log','سجل الخطوات','Step log'],['changelog','سجل التعديلات','Changelog']];
+const RBK=[['orders','أوامر ثابتة','Standing orders'],['steps','الخطوات والحالة','Runbook / Steps'],['resume','طريقة الاستئناف','How to resume'],['state','الحالة الحالية','Current state'],['rules','القواعد الثابتة','Standing rules'],['process','خطوات صناعة الفيديو','Video steps'],['targets','الأهداف','Targets'],['sop','إجراءات الشركة','Company procedures'],['lessons','دروس المنصات','Platform lessons'],['topics','المواضيع المستخدمة','Used topics'],['roster','الفريق: مين مسؤول عن إيه','Roster'],['log','سجل الخطوات','Step log'],['changelog','سجل التعديلات','Changelog']];
 const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function loadRb(){try{const r=await sb('GET','cards?id=like.__rb_*&select=id,data');RB={};(r||[]).forEach(x=>{RB[x.id.slice(5)]=x.data})}catch(e){RB={}}if(tab==='rb')render()}
 function runbook(){if(!RB){loadRb();return backBtn(L('الرئيسية','Home')).replace('id="bk"','data-go="home"')+'<h1 class="t">'+L('الدليل والحالة','Runbook and state')+'</h1><div class="lead">…</div>'}
@@ -615,4 +615,26 @@ document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest
 const _tp2=teamPage;teamPage=function(){return '<button class="btn g" data-exp="1" style="margin:0 0 12px">'+L('نسخة احتياطية (تحميل)','Download backup')+'</button>'+_tp2()};
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__swr){window.__swr=1;location.reload()}})}
+/* DESKS: employee chat and permanent step log */
+const DESKS=[['all','الكل','All'],['content','المحتوى','Content'],['production','الإنتاج','Production'],['quality','الجودة','Quality'],['publishing','النشر','Publishing'],['general','العام','General'],['meetings','الاجتماعات','Meetings']];
+const DKIND=[['all','كل الأنواع','All types'],['chat','نقاش','Chat'],['decision','قرار','Decision'],['cancel','إلغاء','Cancelled'],['rule','تغيير قاعدة','Rule change'],['script','سكريبت (نسخة)','Script version'],['link','رابط منشور','Published link'],['qa','نتيجة فحص','QA verdict'],['build','بناء','Build'],['meeting','محضر اجتماع','Meeting notes']];
+let ED=null,dsel='all',ksel='all',dform=false;
+const dname=k=>{const x=DESKS.find(d=>d[0]===k);return x?L(x[1],x[2]):k},kname=k=>{const x=DKIND.find(d=>d[0]===k);return x?L(x[1],x[2]):k};
+async function loadDesk(){try{const r=await sb('GET','cards?id=like.__e_*&select=id,data&order=id.desc&limit=1000');ED=(r||[]).map(x=>Object.assign({id:x.id},x.data))}catch(e){ED=[]}if(tab==='desk')render()}
+const PRIV=/[\w.+-]+@[\w-]+\.[\w.]+|\b\d{9,}\b|passw|passport|iban|cvv|جواز|كلمة السر|كلمة سر/i;
+async function postEntry(){const g=i=>($(i)||{}).value||'';const e={ts:new Date().toISOString(),desk:g('#d_desk'),kind:g('#d_kind'),by:g('#d_by').trim()||L('المالك','Owner'),t:g('#d_t').trim(),b:g('#d_b').trim(),link:g('#d_l').trim()};
+if(!e.t&&!e.b){toast(L('اكتب عنوان أو نص','Write a title or text'));return}
+if(PRIV.test(e.t+' '+e.b+' '+e.link+' '+e.by)){toast(L('ممنوع: بيانات خاصة (إيميل، رقم، كلمة سر، جواز)','Blocked: private data (email, number, password, passport)'));return}
+const id='__e_'+Date.now()+'_'+Math.random().toString(36).slice(2,5);
+try{await sb('POST','cards',[{id,data:e,updated_at:e.ts}],{Prefer:'return=minimal'});dform=false;await loadDesk();toast(L('اتسجل','Logged'))}catch(x){toast(L('فشل الحفظ','Save failed'))}}
+function deskPage(){if(!ED){loadDesk();return '<h1 class="t">'+L('المكتب','Desks')+'</h1><div class="lead">…</div>'}
+const list=ED.filter(e=>(dsel==='all'||e.desk===dsel)&&(ksel==='all'||e.kind===ksel)).sort((a,b)=>(b.ts||'').localeCompare(a.ts||''));
+const sel=(arr,cur,att)=>'<div class="sel">'+arr.map(x=>'<button '+att+'="'+x[0]+'" class="'+(x[0]===cur?'on':'')+'">'+L(x[1],x[2])+'</button>').join('')+'</div>';
+const opt=(arr,skip)=>arr.filter(x=>x[0]!==skip).map(x=>'<option value="'+x[0]+'">'+L(x[1],x[2])+'</option>').join('');
+const form=dform?'<div class="card" style="margin:0 0 14px;padding:16px"><div class="note" style="margin:0 0 8px">'+L('ممنوع هنا: إيميلات، جوازات، بنوك، كلمات سر.','Not allowed here: emails, passports, bank details, passwords.')+'</div><select id="d_desk" style="width:100%;margin:0 0 8px;padding:12px;border-radius:12px;background:var(--s);color:var(--tx);border:1px solid var(--ln)">'+opt(DESKS,'all')+'</select><select id="d_kind" style="width:100%;margin:0 0 8px;padding:12px;border-radius:12px;background:var(--s);color:var(--tx);border:1px solid var(--ln)">'+opt(DKIND,'all')+'</select><input id="d_by" placeholder="'+L('الدور (مثلاً: المالك، المشرف)','Role (e.g. Owner, Supervisor)')+'" style="margin:0 0 8px"><input id="d_t" placeholder="'+L('العنوان','Title')+'" style="margin:0 0 8px"><textarea id="d_b" placeholder="'+L('التفاصيل','Details')+'" style="height:90px;margin:0 0 8px"></textarea><input id="d_l" placeholder="'+L('رابط (اختياري)','Link (optional)')+'"><button class="btn" id="d_post">'+L('سجّل','Log it')+'</button></div>':'';
+return '<h1 class="t">'+L('المكتب','Desks')+'</h1><div class="lead">'+L('كل حاجة بنعملها أو بنلغيها بتتسجل هنا. السجل دائم.','Everything we do or cancel is logged here. The log is permanent.')+'</div>'+sel(DESKS,dsel,'data-dsel')+sel(DKIND,ksel,'data-ksel')+'<button class="btn g" id="d_new" style="margin:0 0 14px">'+(dform?L('إغلاق','Close'):L('+ سجّل بند','+ Add an entry'))+'</button>'+form+
+(list.length?list.map(e=>'<div class="card" style="margin:0 0 12px;padding:16px"><div class="note" style="margin:0 0 6px">'+esc(new Date(e.ts).toLocaleString(lang==='en'?'en-GB':'ar-EG',Object.assign({timeZone:'Asia/Dubai',day:'numeric',month:'short'},e.nt?{}:{hour:'2-digit',minute:'2-digit'})))+' · '+esc(dname(e.desk))+' · '+esc(kname(e.kind))+' · '+esc(L(e.by||'',e.bye||e.by||''))+'</div>'+(e.t||e.te?'<div class="tt" style="font-size:17px">'+esc(L(e.t||e.te,e.te||e.t))+'</div>':'')+(e.b||e.be?'<p style="margin:8px 0 0;line-height:1.8;white-space:pre-wrap">'+esc(L(e.b||e.be,e.be||e.b))+'</p>':'')+(e.link?'<p style="margin:8px 0 0"><a href="'+esc(e.link)+'" target="_blank" rel="noopener" style="color:var(--ac)">'+esc(e.link)+'</a></p>':'')+'</div>').join(''):'<div class="card" style="padding:18px"><div class="note">'+L('مفيش بنود هنا لسه.','No entries here yet.')+'</div></div>')+'<div class="note">'+L('عدد البنود: ','Entries: ')+list.length+'</div>'}
+function deskBind(){document.querySelectorAll('[data-dsel]').forEach(b=>b.onclick=()=>{dsel=b.dataset.dsel;render()});document.querySelectorAll('[data-ksel]').forEach(b=>b.onclick=()=>{ksel=b.dataset.ksel;render()});const n=$('#d_new');if(n)n.onclick=()=>{dform=!dform;render()};const p=$('#d_post');if(p)p.onclick=postEntry}
+setInterval(()=>{if(tab==='desk'&&!dform&&!document.hidden&&ED)loadDesk()},15000);
+const _render0=render;render=function(){_render0();if(tab==='desk')deskBind()};
 </script></body></html>
