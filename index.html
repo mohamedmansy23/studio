@@ -170,7 +170,7 @@ const CHM={
 "tt":{n:"بيتقال كده",ne:"بيتقال كده",k:"تيك توك · عربي",ke:"TikTok · Arabic",lab:"بيتقال كده · تيك توك",labe:"بيتقال كده · TikTok",h:"@bitetal.keda",u:"https://www.tiktok.com/@bitetal.keda",art:"tt",tint:"#13262a",lt:"#e2f6f3",ink:"#6ce6d6",li:"#0f8f82",g:"T",ge:"T",unit:"متابع",unite:"followers",plat:"تيك توك",plate:"TikTok"},
 "ig":{n:"حكاية مستخبية",ne:"حكاية مستخبية",k:"إنستجرام · ريلز",ke:"Instagram · Reels",lab:"حكاية مستخبية · إنستجرام",labe:"حكاية مستخبية · Instagram",h:"@hekaya.mestakhabeya",u:"https://www.instagram.com/hekaya.mestakhabeya/",art:"ig",tint:"#2a1a2d",lt:"#f8e8fa",ink:"#e5a0ea",li:"#a233b0",g:"I",ge:"I",unit:"متابع",unite:"followers",plat:"إنستجرام",plate:"Instagram"}};
 const CH=CHM,DASH="https://mohamedmansy23.github.io/channels-dashboard/";
-const avi=id=>{const m=CH[id];return m.art&&typeof ART!=='undefined'?'<img src="'+ART[m.art]+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" alt="">':cg(id)};
+const avi=id=>{const m=CH[id],lc=(typeof chn==='function'?chn(id):null);if(lc&&lc.avatar)return '<img src="'+lc.avatar+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" alt="">';return m.art&&typeof ART!=='undefined'?'<img src="'+ART[m.art]+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" alt="">':cg(id)};
 const cn=id=>L(CH[id].n,CH[id].ne),ck=id=>L(CH[id].k,CH[id].ke),cl=id=>L(CH[id].lab,CH[id].labe),cu=id=>L(CH[id].unit,CH[id].unite),cg=id=>L(CH[id].g,CH[id].ge);
 const tn=m=>theme==='light'?m.lt:m.tint,ik=m=>theme==='light'?m.li:m.ink;
 const IC=()=>({mohamed:L('محمد','Mohamed'),claude:L('المنسق','Coordinator'),gemini:L('مساعد ٢','Assistant 2'),chatgpt:L('مساعد ١','Assistant 1')});
